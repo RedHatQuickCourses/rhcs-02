@@ -1,6 +1,6 @@
 site:
-  title: FIXME Course Title
-  start_page: REPLACEREPONAME::index.adoc
+  title: Directory Server Installation and Management
+  start_page: rhcs-02::index.adoc
 
 antora:
   extensions:
