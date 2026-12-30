@@ -1,11 +1,11 @@
 {
-  "totalSeconds": 4009,
-  "pageCount": 15,
+  "totalSeconds": 1819,
+  "pageCount": 24,
   "pages": [
     {
       "module": "ROOT",
       "page": "index.adoc",
-      "seconds": 26
+      "seconds": 69
     },
     {
       "module": "LABENV",
@@ -13,64 +13,109 @@
       "seconds": 4
     },
     {
-      "module": "chapter1",
+      "module": "directory-server-fundamentals",
       "page": "index.adoc",
-      "seconds": 9
+      "seconds": 81
     },
     {
-      "module": "chapter1",
-      "page": "section1.adoc",
-      "seconds": 3009
+      "module": "directory-server-fundamentals",
+      "page": "directory-server-architecture.adoc",
+      "seconds": 250
     },
     {
-      "module": "chapter1",
-      "page": "section2.adoc",
-      "seconds": 9
+      "module": "directory-server-fundamentals",
+      "page": "ldif-format-and-operations.adoc",
+      "seconds": 143
     },
     {
-      "module": "chapter1",
-      "page": "section3.adoc",
-      "seconds": 9
+      "module": "directory-server-fundamentals",
+      "page": "directory-server-packages.adoc",
+      "seconds": 119
     },
     {
-      "module": "chapter1",
-      "page": "tabs-demo.adoc",
-      "seconds": 20
+      "module": "directory-server-fundamentals",
+      "page": "network-and-security.adoc",
+      "seconds": 182
     },
     {
-      "module": "chapter1",
-      "page": "collapsible-demo.adoc",
-      "seconds": 36
-    },
-    {
-      "module": "chapter1",
-      "page": "images.adoc",
-      "seconds": 841
-    },
-    {
-      "module": "chapter2",
+      "module": "installation-and-configuration-walkthrough",
       "page": "index.adoc",
-      "seconds": 9
+      "seconds": 65
     },
     {
-      "module": "chapter2",
-      "page": "section1.adoc",
-      "seconds": 9
+      "module": "installation-and-configuration-walkthrough",
+      "page": "environment-setup.adoc",
+      "seconds": 68
     },
     {
-      "module": "chapter3",
+      "module": "installation-and-configuration-walkthrough",
+      "page": "instance-configuration.adoc",
+      "seconds": 171
+    },
+    {
+      "module": "installation-and-configuration-walkthrough",
+      "page": "instance-deployment.adoc",
+      "seconds": 52
+    },
+    {
+      "module": "installation-and-configuration-walkthrough",
+      "page": "ssl-configuration.adoc",
+      "seconds": 70
+    },
+    {
+      "module": "installation-and-configuration-walkthrough",
+      "page": "verification.adoc",
+      "seconds": 73
+    },
+    {
+      "module": "guided-lab-deploy-the-root-tier-ds-instance",
       "page": "index.adoc",
-      "seconds": 9
+      "seconds": 67
     },
     {
-      "module": "chapter3",
-      "page": "section1.adoc",
-      "seconds": 9
+      "module": "guided-lab-deploy-the-root-tier-ds-instance",
+      "page": "exercise-1-environment-preparation.adoc",
+      "seconds": 46
     },
     {
-      "module": "chapter3",
-      "page": "section2.adoc",
-      "seconds": 9
+      "module": "guided-lab-deploy-the-root-tier-ds-instance",
+      "page": "exercise-2-create-and-customize-the-configuration-file.adoc",
+      "seconds": 32
+    },
+    {
+      "module": "guided-lab-deploy-the-root-tier-ds-instance",
+      "page": "exercise-3-deploy-the-ds-instance.adoc",
+      "seconds": 27
+    },
+    {
+      "module": "guided-lab-deploy-the-root-tier-ds-instance",
+      "page": "exercise-4-configure-ssl-and-verify.adoc",
+      "seconds": 25
+    },
+    {
+      "module": "guided-lab-deploy-the-root-tier-ds-instance",
+      "page": "exercise-5-verify-the-installation.adoc",
+      "seconds": 62
+    },
+    {
+      "module": "challenge-deploy-a-tandem-instance",
+      "page": "index.adoc",
+      "seconds": 49
+    },
+    {
+      "module": "challenge-deploy-a-tandem-instance",
+      "page": "challenge-requirements-and-tasks.adoc",
+      "seconds": 40
+    },
+    {
+      "module": "challenge-deploy-a-tandem-instance",
+      "page": "hints.adoc",
+      "seconds": 54
+    },
+    {
+      "module": "challenge-deploy-a-tandem-instance",
+      "page": "solution-and-success-criteria.adoc",
+      "seconds": 69
     },
     {
       "module": "appendix",

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Solution and Success Criteria :: FIXME Course Title</title>
+    <link rel="prev" href="hints.html">
+    <link rel="next" href="../appendix/appendix.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">FIXME Course Title</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/rhcs-02/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Directory Server Installation and Management</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../directory-server-fundamentals/index.html">Directory Server Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/directory-server-architecture.html">Directory Server Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/ldif-format-and-operations.html">LDIF Format and Operations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/directory-server-packages.html">Directory Server Packages</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/network-and-security.html">Network and Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/index.html">Installation and Configuration Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/environment-setup.html">Environment Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-configuration.html">Instance Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-deployment.html">Instance Deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/ssl-configuration.html">SSL Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/verification.html">Verification</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/index.html">Guided Lab: Deploy the Root-Tier DS Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-1-environment-preparation.html">Exercise 1: Environment Preparation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-2-create-and-customize-the-configuration-file.html">Exercise 2: Create and Customize the Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-3-deploy-the-ds-instance.html">Exercise 3: Deploy the DS Instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-4-configure-ssl-and-verify.html">Exercise 4: Configure SSL and Verify</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-5-verify-the-installation.html">Exercise 5: Verify the Installation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Challenge: Deploy a Tandem Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="challenge-requirements-and-tasks.html">Challenge Requirements and Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="hints.html">Hints</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="solution-and-success-criteria.html">Solution and Success Criteria</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Directory Server Installation and Management</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Directory Server Installation and Management</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Directory Server Installation and Management</a></li>
+    <li><a href="index.html">Challenge: Deploy a Tandem Instance</a></li>
+    <li><a href="solution-and-success-criteria.html">Solution and Success Criteria</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="solution-and-success-criteria.txt">
+<h1 class="page">Solution and Success Criteria</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+Spoiler alert — solution below. Attempt the Challenge Tasks yourself first.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_solution"><a class="anchor" href="#_solution"></a>Solution</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged into <code>pki-root-1</code> and have root access.</p>
+</li>
+<li>
+<p>Create the environment file:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">mkdir -p ~/pki_ds_challenge
+cat &gt; ~/pki_ds_challenge/ds-env.sh &lt;&lt;'EOF'
+export DS_INSTANCE_NAME="root-ds-2"
+export DS_FQDN="pki-root-1.redhat.example.com"
+export DS_SUFFIX="dc=redhat,dc=example,dc=com"
+export DS_LDAP_PORT="1389"
+export DS_LDAPS_PORT="1636"
+export DS_NSS_DB="/etc/dirsrv/slapd-${DS_INSTANCE_NAME}"
+EOF
+
+source ~/pki_ds_challenge/ds-env.sh</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Open the challenge firewall ports:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">sudo firewall-cmd --permanent --add-port=1389/tcp
+sudo firewall-cmd --permanent --add-port=1636/tcp
+sudo firewall-cmd --reload</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Generate the password hash:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">_gen_ds_hash() {
+    local pw1 pw2
+    read -s -p "Enter DS Root Password: " pw1 &amp;&amp; echo
+    read -s -p "Confirm DS Root Password: " pw2 &amp;&amp; echo
+    if [ "${pw1}" != "${pw2}" ]; then
+        echo "ERROR: Passwords do not match."
+        return 1
+    fi
+    ds_root_hash=$(pwdhash -s sha256 "${pw1}")
+    echo "Password hashed successfully."
+}
+_gen_ds_hash
+echo ${ds_root_hash}
+unset -f _gen_ds_hash</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Create and customize the configuration:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">dscreate create-template ~/pki_ds_challenge/root-ds-2.inf
+
+sudo sed -i \
+    -e "s/^;instance_name = .*/instance_name = ${DS_INSTANCE_NAME}/" \
+    -e "s|^;root_password = .*|root_password = ${ds_root_hash}|" \
+    -e "s/^;suffix = .*/suffix = ${DS_SUFFIX}/" \
+    -e "s/^;create_suffix_entry = .*/create_suffix_entry = True/" \
+    -e "s/^;self_sign_cert = .*/self_sign_cert = True/" \
+    -e "s/^;port = .*/port = ${DS_LDAP_PORT}/" \
+    -e "s/^;secure_port = .*/secure_port = ${DS_LDAPS_PORT}/" \
+    -e "s/^;full_machine_name = .*/full_machine_name = ${DS_FQDN}/" \
+    ~/pki_ds_challenge/${DS_INSTANCE_NAME}.inf</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Deploy the instance:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">sudo dscreate -v from-file ~/pki_ds_challenge/root-ds-2.inf
+sudo systemctl enable dirsrv@root-ds-2</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify both instances are running:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">sudo dsctl --list
+sudo ss -tlnp | grep -E ':389|:636|:1389|:1636'</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Test the challenge instance:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ldapsearch -x -H ldap://pki-root-1.redhat.example.com:1389 -b "" -s base</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Verification:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># Should show both the enablement and challenge instances
+sudo dsctl --list
+
+# Should show all 4 ports listening (enablement + challenge)
+sudo ss -tlnp | grep -E ':636|:389|:1636|:1389'</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_challenge_success_criteria"><a class="anchor" href="#_challenge_success_criteria"></a>Challenge Success Criteria</h2>
+<div class="sectionbody">
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> <code>root-ds-2</code> created successfully</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Runs on ports 1389/1636</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>root-ds-2</code> is running</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> <code>root-ds-1</code> still running</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Both instances accessible via <code>ldapsearch</code></p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Firewall allows both the enablement and challenge ports</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> You can explain instance isolation — why <code>root-ds-1</code> and <code>root-ds-2</code> do not interfere with each other even though they share a host, packages, and RHDS version</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Completing this challenge confirms you can repeat the instance-based deployment model independently — the same skill you will apply again whenever a later module asks you to stand up an additional Directory Server instance for a different CA tier.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="hints.html">Hints</a></span>
+  <span class="next"><a href="../appendix/appendix.html">Appendix</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

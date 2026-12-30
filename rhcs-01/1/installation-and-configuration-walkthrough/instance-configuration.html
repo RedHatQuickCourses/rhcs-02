@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Instance Configuration :: FIXME Course Title</title>
+    <link rel="prev" href="environment-setup.html">
+    <link rel="next" href="instance-deployment.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">FIXME Course Title</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/rhcs-02/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Directory Server Installation and Management</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../directory-server-fundamentals/index.html">Directory Server Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/directory-server-architecture.html">Directory Server Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/ldif-format-and-operations.html">LDIF Format and Operations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/directory-server-packages.html">Directory Server Packages</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/network-and-security.html">Network and Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Installation and Configuration Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="environment-setup.html">Environment Setup</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="instance-configuration.html">Instance Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="instance-deployment.html">Instance Deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="ssl-configuration.html">SSL Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="verification.html">Verification</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/index.html">Guided Lab: Deploy the Root-Tier DS Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-1-environment-preparation.html">Exercise 1: Environment Preparation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-2-create-and-customize-the-configuration-file.html">Exercise 2: Create and Customize the Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-3-deploy-the-ds-instance.html">Exercise 3: Deploy the DS Instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-4-configure-ssl-and-verify.html">Exercise 4: Configure SSL and Verify</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-5-verify-the-installation.html">Exercise 5: Verify the Installation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/index.html">Challenge: Deploy a Tandem Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/challenge-requirements-and-tasks.html">Challenge Requirements and Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/hints.html">Hints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/solution-and-success-criteria.html">Solution and Success Criteria</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Directory Server Installation and Management</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Directory Server Installation and Management</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Directory Server Installation and Management</a></li>
+    <li><a href="index.html">Installation and Configuration Walkthrough</a></li>
+    <li><a href="instance-configuration.html">Instance Configuration</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="instance-configuration.txt">
+<h1 class="page">Instance Configuration</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>With the environment prepared and validated, the next step is to build the configuration file that <code>dscreate</code> will use to deploy the instance.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_create_setup_inf_file"><a class="anchor" href="#_create_setup_inf_file"></a>Create setup.inf File</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged into <code>pki-root-1</code> and have root access.</p>
+</li>
+<li>
+<p>Generate a configuration template:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">dscreate create-template ~/pki_ds_root/root-ds-1.inf</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Review the template:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">less ~/pki_ds_root/root-ds-1.inf</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The generated template is a large file, but the majority of its content is <strong>comments</strong> explaining what each parameter does — it is documentation, not configuration you must fill in. If you strip out every line that is a comment (starting with <code>;</code>) or blank, what is actually required reduces to a handful of settings, grouped under a <code>[general]</code> header followed by <code>[slapd]</code>. Most parameters can be left at their defaults; this walkthrough only touches the few that need to reflect your environment.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_configure_general_section"><a class="anchor" href="#_configure_general_section"></a>Configure [general] Section</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>[general]</code> section contains instance-wide settings, most importantly the fully qualified hostname.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged into <code>pki-root-1</code> and have root access.</p>
+</li>
+<li>
+<p>Generate a hashed password for Directory Manager:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">_gen_ds_hash() {
+    local pw1 pw2
+    read -s -p "Enter DS Root Password: " pw1 &amp;&amp; echo
+    read -s -p "Confirm DS Root Password: " pw2 &amp;&amp; echo
+    if [ "${pw1}" != "${pw2}" ]; then
+        echo "ERROR: Passwords do not match."
+        return 1
+    fi
+    ds_root_hash=$(pwdhash -s sha256 "${pw1}")
+    echo "Password hashed successfully."
+}
+
+_gen_ds_hash</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Remember this password — it becomes the Directory Manager password, and it is also used as <code>pki_ds_password</code> in the CA configuration later in this track.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>This snippet simply <strong>defines</strong> the <code>_gen_ds_hash</code> function and makes it available in your shell; running <code>_gen_ds_hash</code> on the last line actually executes it and prompts you for the password. Using a hashed password instead of plaintext in the configuration file means anyone reading the <code>.inf</code> file sees only the hash, not the actual password.</p>
+</div>
+</li>
+<li>
+<p>Confirm the hash is set:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">echo ${ds_root_hash}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output (value depends on the password entered):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">{SHA256}php/B4QY+7XU144QUllwMqsb5iFB/qnVrp8Qvczn5+E=</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Clean up the function once you no longer need it:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">unset -f _gen_ds_hash</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_configure_slapd_section"><a class="anchor" href="#_configure_slapd_section"></a>Configure [slapd] Section</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Now customize the template with the required parameters, driven by the environment variables and the password hash from the previous steps.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged into <code>pki-root-1</code> and have root access.</p>
+</li>
+<li>
+<p>Customize the configuration file:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">sed -i \
+    -e "s/^;instance_name = .*/instance_name = ${DS_INSTANCE_NAME}/" \
+    -e "s|^;root_password = .*|root_password = ${ds_root_hash}|" \
+    -e "s/^;suffix = .*/suffix = ${DS_SUFFIX}/" \
+    -e "s/^;create_suffix_entry = .*/create_suffix_entry = True/" \
+    -e "s/^;self_sign_cert = .*/self_sign_cert = True/" \
+    -e "s/^;port = .*/port = ${DS_LDAP_PORT}/" \
+    -e "s/^;secure_port = .*/secure_port = ${DS_LDAPS_PORT}/" \
+    -e "s/^;full_machine_name = .*/full_machine_name = ${DS_FQDN}/" \
+    ~/pki_ds_root/${DS_INSTANCE_NAME}.inf</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify the key parameters were set:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">grep -E '^(instance_name|suffix|port|secure_port|full_machine_name|self_sign_cert)' \
+    ~/pki_ds_root/root-ds-1.inf</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">full_machine_name = pki-root-1.redhat.example.com
+instance_name = root-ds-1
+port = 389
+secure_port = 636
+self_sign_cert = True
+suffix = dc=redhat,dc=example,dc=com</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Key parameters explained:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>instance_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DS instance identifier; drives the service name (<code>dirsrv@&lt;instance_name&gt;</code>) and configuration/data paths</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>root_password</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The hashed password for <code>cn=Directory Manager</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>suffix</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The default LDAP naming context (for example, <code>dc=redhat,dc=example,dc=com</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>create_suffix_entry</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to automatically create the base suffix entry</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>port</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The LDAP port (enablement standard: 389)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>secure_port</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The LDAPS port (enablement standard: 636)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>full_machine_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The FQDN, used in the SSL certificate&#8217;s CN</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>self_sign_cert</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to generate a bootstrap self-signed certificate automatically</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Because the <code>sed</code> commands only touch the <code>;</code>-prefixed placeholder lines for these eight settings, the rest of the template — all the commented-out defaults — is left untouched. Notice that the result is a very short, condensed set of effective configuration values once the comments are stripped away: in practice, only these eight variables need to be set for this deployment.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_self_signed_certificate_setup"><a class="anchor" href="#_self_signed_certificate_setup"></a>Self-Signed Certificate Setup</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Setting <code>self_sign_cert = True</code> enables automatic generation of a bootstrap certificate as part of instance creation.</p>
+</div>
+<div class="paragraph">
+<p>What happens:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>DS creates a self-signed CA certificate.</p>
+</li>
+<li>
+<p>DS creates a server certificate signed by that self-signed CA.</p>
+</li>
+<li>
+<p>Both certificates are stored in the instance&#8217;s NSS database at <code>/etc/dirsrv/slapd-&lt;instance&gt;/</code>.</p>
+</li>
+<li>
+<p>LDAPS is enabled automatically on <code>secure_port</code>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Certificate nicknames:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>CA certificate: <code>Self-Signed-CA</code></p>
+</li>
+<li>
+<p>Server certificate: <code>Server-Cert</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Validity period:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Default: 24 months.</p>
+</li>
+<li>
+<p>Configurable via the <code>self_sign_cert_valid_months</code> parameter.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Bootstrap self-signed certificates should be replaced with CA-signed certificates once the RHCS Root CA has been deployed. Certificate replacement steps appear later in the SSL Configuration page of this Walkthrough, and in the Lab.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="environment-setup.html">Environment Setup</a></span>
+  <span class="next"><a href="instance-deployment.html">Instance Deployment</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

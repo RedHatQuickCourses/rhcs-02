@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>LDIF Format and Operations :: FIXME Course Title</title>
+    <link rel="prev" href="directory-server-architecture.html">
+    <link rel="next" href="directory-server-packages.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">FIXME Course Title</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/rhcs-02/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Directory Server Installation and Management</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Directory Server Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="directory-server-architecture.html">Directory Server Architecture</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="ldif-format-and-operations.html">LDIF Format and Operations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="directory-server-packages.html">Directory Server Packages</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="network-and-security.html">Network and Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/index.html">Installation and Configuration Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/environment-setup.html">Environment Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-configuration.html">Instance Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-deployment.html">Instance Deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/ssl-configuration.html">SSL Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/verification.html">Verification</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/index.html">Guided Lab: Deploy the Root-Tier DS Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-1-environment-preparation.html">Exercise 1: Environment Preparation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-2-create-and-customize-the-configuration-file.html">Exercise 2: Create and Customize the Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-3-deploy-the-ds-instance.html">Exercise 3: Deploy the DS Instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-4-configure-ssl-and-verify.html">Exercise 4: Configure SSL and Verify</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-5-verify-the-installation.html">Exercise 5: Verify the Installation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/index.html">Challenge: Deploy a Tandem Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/challenge-requirements-and-tasks.html">Challenge Requirements and Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/hints.html">Hints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/solution-and-success-criteria.html">Solution and Success Criteria</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Directory Server Installation and Management</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Directory Server Installation and Management</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Directory Server Installation and Management</a></li>
+    <li><a href="index.html">Directory Server Fundamentals</a></li>
+    <li><a href="ldif-format-and-operations.html">LDIF Format and Operations</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="ldif-format-and-operations.txt">
+<h1 class="page">LDIF Format and Operations</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>LDAP Data Interchange Format (LDIF) is the standard text format for reading from, and writing changes to, Directory Server. Whether you are adding a certificate-related configuration object, changing a setting in <code>cn=config</code>, or removing an obsolete plugin entry, you express the change as an LDIF stanza.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Graphical tools such as Apache Directory Studio can display the directory tree and let you browse <code>cn=config</code> visually. They are useful while you are still learning the structure, but once you are comfortable with LDAP queries and LDIF, most administrators find the command line faster.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_ldif_stanza_structure"><a class="anchor" href="#_ldif_stanza_structure"></a>LDIF Stanza Structure</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Every LDIF operation consists of one or more <strong>stanzas</strong>, separated by blank lines. A blank line is the trigger that tells the LDAP command to execute the stanza that precedes it.</p>
+</div>
+<div class="paragraph">
+<p>The basic structure is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ldif hljs" data-lang="ldif">dn: &lt;distinguished-name&gt;
+changetype: &lt;add|modify|delete&gt;
+&lt;attributes and values&gt;</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>dn:</code> identifies the entry the operation applies to.</p>
+</li>
+<li>
+<p><code>changetype:</code> specifies whether this stanza adds, modifies, or deletes that entry.</p>
+</li>
+<li>
+<p>The remaining lines supply whatever attributes and values the operation needs.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_add_operations"><a class="anchor" href="#_add_operations"></a>Add Operations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An add stanza creates a new entry. For example, adding an RSA encryption configuration entry under <code>cn=config</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ldif hljs" data-lang="ldif">dn: cn=RSA,cn=encryption,cn=config
+changetype: add
+cn: RSA
+objectClass: top
+objectClass: nsEncryptionModule
+nsSSLToken: internal (software)
+nsSSLPersonalitySSL: Server-Cert
+nsSSLActivation: on</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Structure:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>dn:</code> — the distinguished name where the entry will be created.</p>
+</li>
+<li>
+<p><code>changetype: add</code> — specifies this is an add operation.</p>
+</li>
+<li>
+<p><code>cn:</code> — the relative distinguished name (RDN) value for the new entry.</p>
+</li>
+<li>
+<p><code>objectClass:</code> — the object classes required for the entry (an entry can declare more than one).</p>
+</li>
+<li>
+<p>Additional attributes and values as needed.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modify_operations"><a class="anchor" href="#_modify_operations"></a>Modify Operations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A modify stanza changes an attribute on an <strong>existing</strong> entry. For example, turning on <code>nsslapd-security</code> under <code>cn=config</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ldif hljs" data-lang="ldif">dn: cn=config
+changetype: modify
+replace: nsslapd-security
+nsslapd-security: on</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Modify actions:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">replace</dt>
+<dd>
+<p>Replace an existing attribute&#8217;s value.</p>
+</dd>
+<dt class="hdlist1">add</dt>
+<dd>
+<p>Add a new attribute, or an additional value to an existing attribute.</p>
+</dd>
+<dt class="hdlist1">delete</dt>
+<dd>
+<p>Remove an attribute, or a specific value of an attribute.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>You can technically perform add, delete, and replace all through a <code>modify</code> changetype — but if you are adding a brand-new entry, prefer an actual <code>add</code> changetype rather than simulating it with <code>modify</code>.</p>
+</div>
+<div class="paragraph">
+<p>To make multiple changes to the same entry in a single stanza, separate each change with a line containing only a single dash (<code>-</code>):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ldif hljs" data-lang="ldif">dn: cn=config
+changetype: modify
+replace: nsslapd-port
+nsslapd-port: 389
+-
+replace: nsslapd-secureport
+nsslapd-secureport: 636</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The dash tells the LDAP command "keep processing this same transaction" rather than stopping. If you used a blank line instead of a dash between the two <code>replace</code> actions, each would be treated as the end of the transaction and processed separately rather than together.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_delete_operations"><a class="anchor" href="#_delete_operations"></a>Delete Operations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A delete stanza removes an entire entry and all of its attributes:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ldif hljs" data-lang="ldif">dn: cn=DES,cn=Password Storage Schemes,cn=plugins,cn=config
+changetype: delete</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Important:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Delete removes the entire entry and all its attributes — there is no selective attribute delete with <code>changetype: delete</code> (use <code>modify</code>/<code>delete</code> for that).</p>
+</li>
+<li>
+<p>You <strong>cannot</strong> delete an entry that has child entries. You must delete the children first and work your way up the tree.</p>
+</li>
+<li>
+<p>No additional attributes are needed for a delete operation beyond the <code>dn</code> and <code>changetype</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_ldapadd_ldapmodify_commands"><a class="anchor" href="#_ldapadd_ldapmodify_commands"></a>ldapadd, ldapmodify Commands</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The LDIF stanzas above are applied to the directory using the OpenLDAP client tools.</p>
+</div>
+<div class="paragraph">
+<p><code>ldapadd</code> adds new entries to the directory:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ldapadd -x -W -D "cn=Directory Manager" -H ldaps://pki-root-1.redhat.example.com:636 -f add.ldif</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>ldapmodify</code> modifies existing entries (and can also process <code>add</code> and <code>delete</code> changetypes found in the file):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ldapmodify -x -W -D "cn=Directory Manager" -H ldaps://pki-root-1.redhat.example.com:636 -f modify.ldif</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>ldapdelete</code> deletes entries directly, without needing an LDIF file with a delete stanza:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ldapdelete -x -W -D "cn=Directory Manager" -H ldaps://pki-root-1.redhat.example.com:636 \
+  "cn=entry,dc=redhat,dc=example,dc=com"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Common options:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Option</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-x</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simple authentication</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-W</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prompt for password</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-D</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bind DN (the account you are authenticating as)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-H</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP URI (note the capital <code>-H</code>; a lowercase <code>-h</code> takes a hostname and port instead and is not recommended for LDAPS)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-f</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDIF file input</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Always use the capital <code>-H</code> URI form (<code>ldap://</code> or <code>ldaps://</code>) rather than <code>-h</code>/<code>-p</code>, especially for LDAPS connections — it is the more reliable and secure way to specify the target.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Even though <code>ldapmodify</code> can process adds and deletes when they appear in a file, it is best practice to isolate each type of change: use an <code>ldapadd</code>-style LDIF with <code>changetype: add</code> when you are adding something, rather than relying on <code>ldapmodify</code> to interpret the changetype.</p>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+Running <code>ldapmodify</code> without <code>-f</code> drops you into interactive mode, where you type the LDIF stanza manually at the terminal. This is error-prone and <strong>not recommended</strong> — always build the LDIF file first, then apply it with <code>-f</code>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_best_practices_for_ldif_changes"><a class="anchor" href="#_best_practices_for_ldif_changes"></a>Best Practices for LDIF Changes</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Test in Development:</strong> Always test LDIF changes in a non-production environment first.</p>
+</li>
+<li>
+<p><strong>Backup Before Changes:</strong> Use <code>db2ldif</code> to export the database before major modifications.</p>
+</li>
+<li>
+<p><strong>Use Transactions:</strong> Group related changes into a single LDIF file rather than applying them one at a time.</p>
+</li>
+<li>
+<p><strong>Validate Syntax:</strong> Verify the LDIF format — and that you are targeting the right part of the directory tree — before applying it.</p>
+</li>
+<li>
+<p><strong>Document Changes:</strong> Comment LDIF files with the reason for the change.</p>
+</li>
+<li>
+<p><strong>Version Control:</strong> Store LDIF files in a version control system.</p>
+</li>
+<li>
+<p><strong>Use ldapmodify with a file:</strong> Prefer <code>ldapmodify -f &lt;file&gt;</code> with a prepared LDIF over manual edits to Directory Server database files, and over interactive mode.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+In day-to-day RHCS administration, you will rarely need to hand-craft LDIF changes against the directory — the installation and configuration tooling handles most of this for you. The operations in this section are foundational knowledge for the rarer cases (cleanup, advanced troubleshooting) where manual LDIF work is genuinely required.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="directory-server-architecture.html">Directory Server Architecture</a></span>
+  <span class="next"><a href="directory-server-packages.html">Directory Server Packages</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

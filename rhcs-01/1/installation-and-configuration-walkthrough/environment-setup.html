@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Environment Setup :: FIXME Course Title</title>
+    <link rel="prev" href="index.html">
+    <link rel="next" href="instance-configuration.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">FIXME Course Title</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/rhcs-02/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Directory Server Installation and Management</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../directory-server-fundamentals/index.html">Directory Server Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/directory-server-architecture.html">Directory Server Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/ldif-format-and-operations.html">LDIF Format and Operations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/directory-server-packages.html">Directory Server Packages</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/network-and-security.html">Network and Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Installation and Configuration Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="environment-setup.html">Environment Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="instance-configuration.html">Instance Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="instance-deployment.html">Instance Deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="ssl-configuration.html">SSL Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="verification.html">Verification</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/index.html">Guided Lab: Deploy the Root-Tier DS Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-1-environment-preparation.html">Exercise 1: Environment Preparation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-2-create-and-customize-the-configuration-file.html">Exercise 2: Create and Customize the Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-3-deploy-the-ds-instance.html">Exercise 3: Deploy the DS Instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-4-configure-ssl-and-verify.html">Exercise 4: Configure SSL and Verify</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-5-verify-the-installation.html">Exercise 5: Verify the Installation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/index.html">Challenge: Deploy a Tandem Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/challenge-requirements-and-tasks.html">Challenge Requirements and Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/hints.html">Hints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/solution-and-success-criteria.html">Solution and Success Criteria</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Directory Server Installation and Management</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Directory Server Installation and Management</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Directory Server Installation and Management</a></li>
+    <li><a href="index.html">Installation and Configuration Walkthrough</a></li>
+    <li><a href="environment-setup.html">Environment Setup</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="environment-setup.txt">
+<h1 class="page">Environment Setup</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section demonstrates the first step of deploying Red Hat Directory Server 13 as the root-tier RHCS backend: preparing a consistent, reusable environment on <code>pki-root-1</code> before touching any instance configuration.</p>
+</div>
+<div class="paragraph">
+<p>The instructor demonstration in this section covers:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Environment variable setup and validation</p>
+</li>
+<li>
+<p>Directory Server instance deployment</p>
+</li>
+<li>
+<p>LDAPS verification with the bootstrap certificate</p>
+</li>
+<li>
+<p>Basic LDAP operations</p>
+</li>
+<li>
+<p>Common troubleshooting techniques</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This page focuses on the first of these: environment variables.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_shell_environment_variables_ds_env_sh_pattern"><a class="anchor" href="#_shell_environment_variables_ds_env_sh_pattern"></a>Shell Environment Variables (ds-env.sh pattern)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Rather than retyping the same instance name, FQDN, suffix, and ports into every command, this walkthrough builds a single reusable environment file, <code>ds-env.sh</code>. This is an optional convenience pattern — you could type every value manually — but it is simplified into a copy-paste friendly form that makes it easier to sort out and customize your specific configuration.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged into <code>pki-root-1</code> and have root access.</p>
+</li>
+<li>
+<p>Create the working directory:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">mkdir -p ~/pki_ds_root ~/pki_ds_root/certs</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Create the environment file:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">cat &gt; ~/pki_ds_root/ds-env.sh &lt;&lt;'EOF'
+# ~/pki_ds_root/ds-env.sh
+# DS Environment Variables for this DS instance.
+# Source before sed customization of the .inf file:
+#   source ~/pki_ds_root/ds-env.sh
+
+# --- Edit these to match your DS configuration ---
+# DS_INSTANCE_NAME is the dirsrv@ unit / slapd-* name (not the OS hostname)
+export DS_INSTANCE_NAME="root-ds-1"
+export DS_FQDN="pki-root-1.redhat.example.com"
+export DS_CERT_SUBJECT_SUFFIX="OU=PKI,O=Example,C=US"
+export DS_SUFFIX="dc=redhat,dc=example,dc=com"
+export DS_LDAP_PORT="389"
+export DS_LDAPS_PORT="636"
+
+# CA server values - for certificate signing (same host as DS in v2.1 root tier)
+export CA_HOSTNAME="pki-root-1.redhat.example.com"
+export CA_INSTANCE_NAME="root-ca-1"
+
+# --- Derived - update only if you relocated directories ---
+export DS_NSS_DB="/etc/dirsrv/slapd-${DS_INSTANCE_NAME}"
+export DS_SSL_NICKNAME="${DS_INSTANCE_NAME} SSL Cert"
+export DS_CSR="${HOME}/pki_ds_root/certs/${DS_INSTANCE_NAME}.csr"
+export DS_CERT="${HOME}/pki_ds_root/certs/${DS_INSTANCE_NAME}.pem"
+EOF</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Source the environment file:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">source ~/pki_ds_root/ds-env.sh</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Source this file in the <strong>same shell session</strong> before you run the <code>sed</code> customization of the <code>.inf</code> file in the next page. Later commands (deployment, verification) use concrete values and do not require these variables to still be sourced.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+Copy-pasting multi-line heredocs like this one can silently fail in a couple of ways: a double space in the pasted text can push a comment line onto its own new line, and if a line wraps in a PDF or slide when you copy it, you must rejoin it into a single line before pasting. Before you source the file, open it and read it — do not assume the paste was clean.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>At a high level, each variable is:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>DS_INSTANCE_NAME</code> — the Directory Server instance name, <code>root-ds-1</code>.</p>
+</li>
+<li>
+<p><code>DS_FQDN</code> — the fully qualified domain name of the host.</p>
+</li>
+<li>
+<p><code>DS_CERT_SUBJECT_SUFFIX</code> / <code>DS_SUFFIX</code> — the certificate subject suffix (used only when generating a CSR later) and the LDAP naming context (DNS suffix expressed as <code>dc=</code> components).</p>
+</li>
+<li>
+<p><code>DS_LDAP_PORT</code> / <code>DS_LDAPS_PORT</code> — the standard 389/636 port pair.</p>
+</li>
+<li>
+<p><code>CA_HOSTNAME</code> / <code>CA_INSTANCE_NAME</code> — the CA server values, included here because in this root-tier configuration the CA and DS are co-located on the same host. Not every one of these derived variables is used by every command, but all of them are useful reference values for this instance.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_environment_validation"><a class="anchor" href="#_environment_validation"></a>Environment Validation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Hostname, firewall, and package installation are assumed to already be in place from the lab environment guide. Validate them here before creating the instance; if anything is wrong, go back and remediate it using the Fundamentals section.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged into <code>pki-root-1</code> and have root access.</p>
+</li>
+<li>
+<p>Confirm the system hostname:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">hostnamectl</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Expected:</strong> static hostname is <code>pki-root-1.redhat.example.com</code> (or a short name <code>pki-root-1</code> that resolves to that FQDN).</p>
+</div>
+</li>
+<li>
+<p>Check firewall status:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">firewall-cmd --list-all</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+On RHDP labs, <code>firewalld</code> is not installed. Expect this command to fail there, and continue. On manual labs, confirm that LDAP/LDAPS ports (389/636) or the <code>ldap</code>/<code>ldaps</code> services are allowed.
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Confirm Directory Server-related packages are installed:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">rpm -qa | grep -E 'redhat-ds|pki'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Expected:</strong> <code>redhat-ds</code> (and related DS packages) appear. If missing, install them as described in the Fundamentals section before continuing.</p>
+</div>
+</li>
+<li>
+<p>Confirm <code>dscreate</code> is available:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">dscreate -h</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Expected:</strong> a usage summary listing <code>from-file</code>, <code>interactive</code>, <code>create-template</code>, and <code>ds-root</code>.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Verifying the hostname specifically now, rather than later, matters because the SSL certificate used for LDAPS is validated against this hostname — ping it or check <code>hostnamectl</code> to confirm it is responding correctly before you move on.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="index.html">Installation and Configuration Walkthrough</a></span>
+  <span class="next"><a href="instance-configuration.html">Instance Configuration</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

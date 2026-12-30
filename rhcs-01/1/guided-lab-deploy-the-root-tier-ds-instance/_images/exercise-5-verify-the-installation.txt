@@ -1,0 +1,1 @@
+Exercise 5: Verify the Installation. This exercise mirrors the verification section from the walkthrough. You will perform a comprehensive check of the instance using dsctl, inspect the NSS certificate database, query the directory structure with ldapsearch, and review the service logs to ensure everything is functioning as expected.

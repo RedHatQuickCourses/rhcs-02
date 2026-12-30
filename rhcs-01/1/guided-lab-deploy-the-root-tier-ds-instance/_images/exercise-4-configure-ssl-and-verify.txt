@@ -1,0 +1,1 @@
+Exercise 4: Configure SSL and Verify. This exercise mirrors the SSL configuration section from the walkthrough. You will trust the bootstrap self-signed certificate, verify LDAPS connectivity with openssl s_client, and test both LDAP and LDAPS connections with basic ldapsearch queries to confirm the instance is working correctly.

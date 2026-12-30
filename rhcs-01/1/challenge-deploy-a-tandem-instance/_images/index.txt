@@ -1,0 +1,9 @@
+Welcome to the Challenge: Deploy a Tandem Instance. At this point, you have worked through the fundamentals, watched the installation and configuration walkthrough, and completed the guided lab to deploy root-ds-1.
+
+Now it's time to put your skills to the test. In this challenge, you will deploy a second, independent Directory Server instance on the same host, root-ds-2, running on custom ports 1389 and 1636.
+
+This challenge tests your understanding of everything so far. The instance-based deployment model means that multiple independent instances can coexist safely on one host. You will apply everything you learned about ports, firewall rules, naming conventions, and configuration to deploy a new instance without detailed step-by-step guidance.
+
+You will not be given a walkthrough for this challenge. Instead, you will read the requirements, understand what needs to happen, and implement it yourself. Hints are provided if you get stuck. And a detailed solution with success criteria is available once you've submitted your attempt.
+
+This is your chance to demonstrate that you can confidently deploy, configure, and verify a Directory Server instance independently.

@@ -1,0 +1,27 @@
+Let's explore Network and Security considerations for Directory Server. Before deploying a Directory Server instance, you need to plan its network footprint: which ports it will listen on, whether the firewall needs updating, how it will present an SSL/TLS certificate, and which hostname it will bind to.
+
+Directory Server listens on two standard ports. Port 389 uses LDAP with no encryption, plaintext. It's used for non-sensitive queries and localhost-only traffic. Port 636 uses LDAPS with SSL/TLS encryption. It's used for production use and remote connections.
+
+Custom ports are possible. When more than one DS instance shares a host, each instance needs its own port pair. For example, 1389 and 1636 for a challenge instance alongside the standard 389 and 636 enablement instance. Alternatively, you can bind the same port to different IP addresses. Additionally, SELinux automatically adds the required port context for non-standard ports when they are free. Use semanage port with grep ldap to see current port contexts.
+
+Directory Server can bind to specific hostnames or IP addresses using two parameters inside cn equals config. The nsslapd-listenhost parameter is the LDAP binding hostname. The nsslapd-securelistenhost parameter is the LDAPS binding hostname. Setting these lets multiple instances share the same ports on one server, as long as each is bound to a different IP address.
+
+Now let's discuss firewall requirements. Manual lab environments that use firewalld must allow LDAP and LDAPS traffic. The lab environment guide enables and opens the required ports automatically when firewalld is present.
+
+On RHDP, the Red Hat Demo Platform, firewalld is not installed at all. Firewall configuration simply does not apply there, so you can skip it and continue.
+
+To enable firewalld on manual labs, use systemctl. To open the enablement ports, use firewall-cmd with the permanent flag. You can open them by port number, or alternatively, use the predefined service names ldap and ldaps.
+
+For multiple instances on the same host, such as the enablement root DS plus a challenge instance, you open the custom ports for each one.
+
+Let's talk about SSL and TLS certificates. Secure LDAP requires an SSL/TLS certificate. A bootstrap self-signed certificate is generated automatically during instance creation when self-sign-cert is set to True in the inf configuration file. It's valid for initial deployment and testing but should be replaced with a CA-signed certificate before production use.
+
+For a production CA-signed certificate, the certificate's subject CN must match the Directory Server hostname. The Subject Alternative Name, SAN, should include the FQDN. And it should be signed by the CA that is associated with this Directory Server instance.
+
+Certificates are stored in the instance's NSS database at /etc/dirsrv/slapd-instance. The certificate nickname is configurable, like Server-Cert or instance name SSL Cert. The active nickname is referenced in dse.ldif via the nsSSLPersonalitySSL attribute.
+
+Unlike RHCS, which keeps its NSS database in a separate alias directory away from its other core configuration, Directory Server's NSS certificate database is stored directly inside the instance's own configuration folder, alongside everything else for that instance. There is a mechanism to specify a separate certificate database path, but it does not correctly set the SELinux context. So the default co-located layout is what you should expect and use.
+
+Finally, let's discuss bind hostname configuration. Proper hostname configuration is critical for SSL certificate validation. A mismatch between what the client expects and what the certificate presents will cause the connection to fail.
+
+Set the system hostname with hostnamectl. Configure DNS or /etc/hosts to resolve the FQDN. Configure the DS setup.inf file with the full machine name in the general section. The hostname must resolve correctly from the CA server's point of view, not just from the DS server itself. And remember, the SSL certificate's CN is validated during LDAPS connections. The CA server connects to Directory Server over LDAPS and must be able to verify that certificate.

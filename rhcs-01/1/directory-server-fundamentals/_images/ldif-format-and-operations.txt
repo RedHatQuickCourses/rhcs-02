@@ -1,0 +1,41 @@
+Let's explore LDIF Format and Operations. LDAP Data Interchange Format, or LDIF, is the standard text format for reading from and writing changes to Directory Server. Whether you are adding a certificate-related configuration object, changing a setting in cn equals config, or removing an obsolete plugin entry, you express the change as an LDIF stanza.
+
+Graphical tools such as Apache Directory Studio can display the directory tree and let you browse cn equals config visually. They are useful while you're still learning the structure. But once you are comfortable with LDAP queries and LDIF, most administrators find the command line faster.
+
+Every LDIF operation consists of one or more stanzas, separated by blank lines. A blank line is the trigger that tells the LDAP command to execute the stanza that precedes it.
+
+The basic structure is straightforward. You have dn, which identifies the entry the operation applies to. You have changetype, which specifies whether this stanza adds, modifies, or deletes that entry. And then the remaining lines supply whatever attributes and values the operation needs.
+
+Let's look at add operations. An add stanza creates a new entry. For example, adding an RSA encryption configuration entry under cn equals config.
+
+The structure of an add operation is as follows. First, the dn, which is the distinguished name where the entry will be created. Second, changetype: add, which specifies this is an add operation. Third, cn, which is the relative distinguished name value for the new entry. Fourth, objectClass, which are the object classes required for the entry. An entry can declare more than one. And finally, additional attributes and values as needed.
+
+Now let's talk about modify operations. A modify stanza changes an attribute on an existing entry. For example, turning on nsslapd-security under cn equals config.
+
+Modify actions work in three ways. Replace replaces an existing attribute's value. Add adds a new attribute, or an additional value to an existing attribute. Delete removes an attribute, or a specific value of an attribute.
+
+You can technically perform add, delete, and replace all through a modify changetype. But if you are adding a brand new entry, prefer an actual add changetype rather than simulating it with modify.
+
+To make multiple changes to the same entry in a single stanza, separate each change with a line containing only a single dash. The dash tells the LDAP command keep processing this same transaction rather than stopping. If you used a blank line instead of a dash between the two replace actions, each would be treated as the end of the transaction and processed separately rather than together.
+
+Now let's look at delete operations. A delete stanza removes an entire entry and all of its attributes.
+
+There are some important points about deletes. Delete removes the entire entry and all its attributes. There is no selective attribute delete with changetype delete. Use modify with delete for that. You cannot delete an entry that has child entries. You must delete the children first and work your way up the tree. And no additional attributes are needed for a delete operation beyond the dn and changetype.
+
+Now let's discuss the LDAP commands. The LDIF stanzas above are applied to the directory using the OpenLDAP client tools.
+
+ldapadd adds new entries to the directory.
+ldapmodify modifies existing entries and can also process add and delete changetypes found in the file.
+ldapdelete deletes entries directly, without needing an LDIF file with a delete stanza.
+
+There are common options. The minus x flag is simple authentication. Minus capital W prompts for password. Minus capital D is the bind DN, the account you are authenticating as. Minus capital H is the LDAP URI. Note the capital H. A lowercase h takes a hostname and port instead and is not recommended for LDAPS. And minus f is for LDIF file input.
+
+Always use the capital H URI form with ldap or ldaps rather than minus h and minus p, especially for LDAPS connections. It is the more reliable and secure way to specify the target.
+
+Even though ldapmodify can process adds and deletes when they appear in a file, it is best practice to isolate each type of change. Use an ldapadd style LDIF with changetype add when you are adding something, rather than relying on ldapmodify to interpret the changetype.
+
+A caution: running ldapmodify without the minus f flag drops you into interactive mode, where you type the LDIF stanza manually at the terminal. This is error-prone and not recommended. Always build the LDIF file first, then apply it with the minus f flag.
+
+Let's review the best practices for LDIF changes. Always test in development. Never test in production. Use db2ldif to export the database before major modifications. Group related changes into a single LDIF file rather than applying them one at a time. Verify the LDIF format and that you are targeting the right part of the directory tree before applying it. Add comments to LDIF files explaining why the change was made. Store LDIF files in a version control system. And prefer ldapmodify with a file over manual edits to Directory Server database files or interactive mode.
+
+In day to day RHCS administration, you will rarely need to hand craft LDIF changes against the directory. The installation and configuration tooling handles most of this for you. The operations in this section are foundational knowledge for the rarer cases where manual LDIF work is genuinely required.

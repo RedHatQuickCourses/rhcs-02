@@ -1,0 +1,45 @@
+Let's explore Directory Server Architecture in detail. Red Hat Directory Server is the LDAP backend that Red Hat Certificate System uses to store everything a Certificate Authority needs except the application logic itself. Before deploying an instance, you need to understand the data model it uses and how RHCS relies on it.
+
+Directory Server implements the Lightweight Directory Access Protocol, LDAP, which is a protocol for accessing and maintaining distributed directory information over a network. Unlike a relational or object database, LDAP organizes data as a hierarchical tree, and every core concept in Directory Server is built around that hierarchy.
+
+Let's start with some key LDAP concepts. A Directory Information Tree, or DIT, is the hierarchical structure that organizes directory entries, similar to a filesystem tree. Everything is organized from top to bottom.
+
+A Distinguished Name, or DN, is the unique identifier for an entry in the tree. It's built from the full path to that entry. For example, cn equals admin, dc equals redhat, dc equals example, dc equals com.
+
+A Relative Distinguished Name, or RDN, is a single-level component of a DN that identifies an entry as a child of the level above it. For example, cn equals admin.
+
+Attributes are key-value pairs that store the actual information held by an entry.
+
+Object Classes are templates that define which attributes are required and which are optional for a given entry.
+
+Because Directory Server is an LDAP database, not a relational or object database, every operation - queries, additions, modifications, deletions - is expressed in terms of DNs, RDNs, attributes, and object classes. Getting comfortable with this vocabulary now makes the LDIF operations later in this section much easier to follow.
+
+Now, what does Certificate System use Directory Server for as its backend storage? In short, RHCS stores in DS all the certificate records, all of the transactions, the certificate requests, the certificate revocation list, all of the user and group information for access to the CAs and RAs and other credentialed users with access to it, the CA's configuration data, and replication agreements if they exist with other CAs or other directory servers.
+
+Directory Server holds basically everything of critical importance for the CA other than the actual processing code that runs the application. That's why the directory server is so important.
+
+Directory Server is a natural fit for this role for several reasons. Its hierarchical data model matches PKI certificate chains well. It provides efficient indexing for certificate serial number lookups. It has built-in replication for high availability. It is a standards-based LDAP protocol, not a proprietary format. And it has proven scalability for large certificate databases.
+
+Let's talk about the instance-based deployment model. Directory Server uses an instance-based architecture where a single server can host multiple independent DS instances, each isolated from the others. In the RHCS context, each CA is normally paired one-to-one with its own DS instance.
+
+Each instance has a unique instance name, like root-ds-1 or issuing-ds-1. Its own systemd service, dirsrv at instance-name. Note that the unit is keyed on the instance name, not the OS hostname. Independent configuration under /etc/dirsrv/slapd-instance-name. An isolated data directory under /var/lib/dirsrv/slapd-instance-name. And dedicated ports. The enablement standard is 389 and 636, though co-located or challenge instances use custom ports.
+
+This isolation gives you several benefits. Multiple CAs - Root, Intermediate, Issuing - can run on one server. Each instance is isolated for security and configuration purposes. Instances can be started and stopped independently. And backup and recovery can be scoped to a single instance at a time.
+
+However, it is technically possible to point more than one CA at the same Directory Server instance by using separate sub-trees, but this is not recommended. Doing so means that any operational issue on that DS instance can affect every CA relying on it. The standard, supported pattern is one DS instance per CA instance.
+
+Now let's discuss replication concepts. Directory Server supports replication for high availability and load distribution. Two models are relevant at a conceptual level.
+
+Single-Master Replication means one master directory accepts writes, and any replicas are read-only. This is the configuration used for the root-tier instance built in this module. There are no replication agreements configured, so it behaves as a single, self-contained master.
+
+Multi-Master Replication means multiple masters accept writes, and changes propagate bidirectionally between them. Each instance maintains a full copy of the structure and synchronizes with the others as transactions complete.
+
+For typical RHCS use of replication: Root CA typically has no replication. The Root CA's directory server is usually taken offline, hard disabled, after the initial configuration is complete, since the Root CA itself issues very infrequently.
+
+Intermediate and Issuing CAs commonly use multi-master replication for high availability, since these CAs are online and issuing certificates continuously.
+
+A Replication Agreement is the configuration object that defines which instances replicate with which partners.
+
+In newer versions of RHCS, CS10 and later, replication agreements are built automatically as part of the CA cloning process, but only between the clone and the instance it was cloned from. If you later add further clones, you must add any additional replication agreements yourself. They are not created automatically for every node in a larger deployment.
+
+Detailed replication configuration is beyond the scope of this module. This module builds a single, non-replicated root-tier instance. Multi-master replication for Intermediate and Issuing tiers is covered in advanced RHDS training.

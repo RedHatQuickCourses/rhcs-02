@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Directory Server Architecture :: FIXME Course Title</title>
+    <link rel="prev" href="index.html">
+    <link rel="next" href="ldif-format-and-operations.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">FIXME Course Title</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/rhcs-02/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Directory Server Installation and Management</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Directory Server Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="directory-server-architecture.html">Directory Server Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="ldif-format-and-operations.html">LDIF Format and Operations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="directory-server-packages.html">Directory Server Packages</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="network-and-security.html">Network and Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/index.html">Installation and Configuration Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/environment-setup.html">Environment Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-configuration.html">Instance Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-deployment.html">Instance Deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/ssl-configuration.html">SSL Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/verification.html">Verification</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/index.html">Guided Lab: Deploy the Root-Tier DS Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-1-environment-preparation.html">Exercise 1: Environment Preparation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-2-create-and-customize-the-configuration-file.html">Exercise 2: Create and Customize the Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-3-deploy-the-ds-instance.html">Exercise 3: Deploy the DS Instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-4-configure-ssl-and-verify.html">Exercise 4: Configure SSL and Verify</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-5-verify-the-installation.html">Exercise 5: Verify the Installation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/index.html">Challenge: Deploy a Tandem Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/challenge-requirements-and-tasks.html">Challenge Requirements and Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/hints.html">Hints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/solution-and-success-criteria.html">Solution and Success Criteria</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Directory Server Installation and Management</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Directory Server Installation and Management</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Directory Server Installation and Management</a></li>
+    <li><a href="index.html">Directory Server Fundamentals</a></li>
+    <li><a href="directory-server-architecture.html">Directory Server Architecture</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="directory-server-architecture.txt">
+<h1 class="page">Directory Server Architecture</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Red Hat Directory Server (RHDS) is the LDAP backend that Red Hat Certificate System (RHCS) uses to store everything a Certificate Authority needs except the application logic itself. Before deploying an instance, you need to understand the data model it uses and how RHCS relies on it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_ldap_basics_and_directory_structure"><a class="anchor" href="#_ldap_basics_and_directory_structure"></a>LDAP Basics and Directory Structure</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Directory Server implements the Lightweight Directory Access Protocol (LDAP) — a protocol for accessing and maintaining distributed directory information over a network. Unlike a relational or object database, LDAP organizes data as a hierarchical tree, and every core concept in Directory Server is built around that hierarchy.</p>
+</div>
+<div class="paragraph">
+<p>Key LDAP concepts:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Directory Information Tree (DIT)</dt>
+<dd>
+<p>The hierarchical structure that organizes directory entries, similar to a filesystem tree.</p>
+</dd>
+<dt class="hdlist1">Distinguished Name (DN)</dt>
+<dd>
+<p>The unique identifier for an entry in the tree, built from the full path to that entry (for example, <code>cn=admin,dc=redhat,dc=example,dc=com</code>).</p>
+</dd>
+<dt class="hdlist1">Relative Distinguished Name (RDN)</dt>
+<dd>
+<p>The single-level component of a DN that identifies an entry as a child of the level above it (for example, <code>cn=admin</code>).</p>
+</dd>
+<dt class="hdlist1">Attributes</dt>
+<dd>
+<p>Key-value pairs that store the actual information held by an entry.</p>
+</dd>
+<dt class="hdlist1">Object Classes</dt>
+<dd>
+<p>Templates that define which attributes are required and which are optional for a given entry.</p>
+</dd>
+</dl>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Because Directory Server is an LDAP database and not a relational or object database, every operation — queries, additions, modifications, deletions — is expressed in terms of DNs, RDNs, attributes, and object classes. Getting comfortable with this vocabulary now makes the LDIF operations later in this section much easier to follow.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_ds_as_rhcs_backend_storage"><a class="anchor" href="#_ds_as_rhcs_backend_storage"></a>DS as RHCS Backend Storage</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Red Hat Certificate System uses Directory Server as its primary data store. Specifically, RHCS stores in DS:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Certificate records</p>
+</li>
+<li>
+<p>Certificate requests</p>
+</li>
+<li>
+<p>Certificate revocation lists (CRLs)</p>
+</li>
+<li>
+<p>User and group information (for CA, RA, and other credentialed users)</p>
+</li>
+<li>
+<p>CA configuration data</p>
+</li>
+<li>
+<p>Replication agreements (when they exist with other CAs or directory servers)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In short, Directory Server holds basically everything of critical importance for the CA other than the actual processing code that runs the application.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+RHCS signed-audit logs are file-based, stored under the CA instance&#8217;s log directory. They are <strong>not</strong> stored as LDAP entries in Directory Server.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Directory Server is a natural fit for this role for several reasons:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Its hierarchical data model matches PKI certificate chains well.</p>
+</li>
+<li>
+<p>It provides efficient indexing for certificate serial number lookups.</p>
+</li>
+<li>
+<p>It has built-in replication for high availability.</p>
+</li>
+<li>
+<p>It is a standards-based LDAP protocol, not a proprietary format.</p>
+</li>
+<li>
+<p>It has proven scalability for large certificate databases.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_instance_based_deployment_model"><a class="anchor" href="#_instance_based_deployment_model"></a>Instance-Based Deployment Model</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Directory Server uses an <strong>instance-based</strong> architecture: a single server can host multiple independent DS instances, each isolated from the others. In the RHCS context, each CA is normally paired one-to-one with its own DS instance.</p>
+</div>
+<div class="paragraph">
+<p>Each instance has:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A unique instance name (for example, <code>root-ds-1</code>, <code>issuing-ds-1</code>).</p>
+</li>
+<li>
+<p>Its own systemd service, <code>dirsrv@&lt;instance-name&gt;</code> — note that the unit is keyed on the <strong>instance name</strong>, not the OS hostname.</p>
+</li>
+<li>
+<p>Independent configuration under <code>/etc/dirsrv/slapd-&lt;instance-name&gt;/</code>.</p>
+</li>
+<li>
+<p>An isolated data directory under <code>/var/lib/dirsrv/slapd-&lt;instance-name&gt;/</code>.</p>
+</li>
+<li>
+<p>Dedicated ports — the enablement standard is 389/636, though co-located or challenge instances use custom ports.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This isolation gives you several benefits: multiple CAs (Root, Intermediate, Issuing) can run on one server, each instance is isolated for security and configuration purposes, instances can be started and stopped independently, and backup/recovery can be scoped to a single instance at a time.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+It is technically possible to point more than one CA at the same Directory Server instance by using separate sub-trees, but this is <strong>not recommended</strong>. Doing so means that any operational issue on that DS instance can affect every CA relying on it. The standard, supported pattern is one DS instance per CA instance.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_replication_concepts_overview"><a class="anchor" href="#_replication_concepts_overview"></a>Replication Concepts (Overview)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Directory Server supports replication for high availability and load distribution. Two models are relevant at a conceptual level:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Single-Master Replication</dt>
+<dd>
+<p>One master directory accepts writes; any replicas are read-only. This is the configuration used for the root-tier instance built in this module — there are no replication agreements configured, so it behaves as a single, self-contained master.</p>
+</dd>
+<dt class="hdlist1">Multi-Master Replication</dt>
+<dd>
+<p>Multiple masters accept writes, and changes propagate bidirectionally between them. Each instance maintains a full copy of the structure and synchronizes with the others as transactions complete.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Typical RHCS use of replication:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Root CA:</strong> Typically no replication — the Root CA&#8217;s directory server is usually taken offline (hard-disabled) after the initial configuration is complete, since the Root CA itself issues very infrequently.</p>
+</li>
+<li>
+<p><strong>Intermediate/Issuing CA:</strong> Multi-master replication is commonly used for high availability, since these CAs are online and issuing certificates continuously.</p>
+</li>
+<li>
+<p><strong>Replication Agreement:</strong> The configuration object that defines which instances replicate with which partners.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In newer versions of RHCS (CS10 and later), replication agreements are built automatically as part of the CA cloning process — but only between the clone and the instance it was cloned from. If you later add further clones, you must add any additional replication agreements yourself; they are not created automatically for every node in a larger deployment.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Detailed replication configuration is beyond the scope of this module. This module builds a single, non-replicated root-tier instance; multi-master replication for Intermediate/Issuing tiers is covered in advanced RHDS training.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="index.html">Directory Server Fundamentals</a></span>
+  <span class="next"><a href="ldif-format-and-operations.html">LDIF Format and Operations</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

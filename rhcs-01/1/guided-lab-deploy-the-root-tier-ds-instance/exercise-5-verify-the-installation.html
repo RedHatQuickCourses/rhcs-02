@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Exercise 5: Verify the Installation :: FIXME Course Title</title>
+    <link rel="prev" href="exercise-4-configure-ssl-and-verify.html">
+    <link rel="next" href="../challenge-deploy-a-tandem-instance/index.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">FIXME Course Title</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/rhcs-02/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Directory Server Installation and Management</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../directory-server-fundamentals/index.html">Directory Server Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/directory-server-architecture.html">Directory Server Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/ldif-format-and-operations.html">LDIF Format and Operations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/directory-server-packages.html">Directory Server Packages</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/network-and-security.html">Network and Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/index.html">Installation and Configuration Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/environment-setup.html">Environment Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-configuration.html">Instance Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-deployment.html">Instance Deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/ssl-configuration.html">SSL Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/verification.html">Verification</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Guided Lab: Deploy the Root-Tier DS Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="exercise-1-environment-preparation.html">Exercise 1: Environment Preparation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="exercise-2-create-and-customize-the-configuration-file.html">Exercise 2: Create and Customize the Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="exercise-3-deploy-the-ds-instance.html">Exercise 3: Deploy the DS Instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="exercise-4-configure-ssl-and-verify.html">Exercise 4: Configure SSL and Verify</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="exercise-5-verify-the-installation.html">Exercise 5: Verify the Installation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/index.html">Challenge: Deploy a Tandem Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/challenge-requirements-and-tasks.html">Challenge Requirements and Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/hints.html">Hints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/solution-and-success-criteria.html">Solution and Success Criteria</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Directory Server Installation and Management</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Directory Server Installation and Management</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Directory Server Installation and Management</a></li>
+    <li><a href="index.html">Guided Lab: Deploy the Root-Tier DS Instance</a></li>
+    <li><a href="exercise-5-verify-the-installation.html">Exercise 5: Verify the Installation</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="exercise-5-verify-the-installation.txt">
+<h1 class="page">Exercise 5: Verify the Installation</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The final exercise walks through the complete verification checklist for the instance, tying the installation back to the configuration concepts covered earlier in the module.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged into <code>pki-root-1</code> and have root access.</p>
+</li>
+<li>
+<p>Check instance files:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">sudo ls -la /etc/dirsrv/slapd-root-ds-1/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Checkpoint:</strong> directory contains <code>cert9.db</code>, <code>key4.db</code>, <code>dse.ldif</code>.</p>
+</div>
+</li>
+<li>
+<p>View certificates in the NSS database:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">sudo certutil -L -d /etc/dirsrv/slapd-root-ds-1/</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Checkpoint:</strong> shows <code>Self-Signed-CA</code> and <code>Server-Cert</code>.</p>
+</div>
+</li>
+<li>
+<p>Query DS configuration:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ldapsearch -x -W -D "cn=Directory Manager" \
+    -H ldaps://pki-root-1.redhat.example.com:636 \
+    -b "cn=config" \
+    cn=RSA</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Enter password: <code>RedHat123!@#</code></p>
+</div>
+<div class="paragraph">
+<p><strong>Checkpoint:</strong> returns the RSA encryption configuration entry.</p>
+</div>
+</li>
+<li>
+<p>Check DS logs:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">sudo tail -20 /var/log/dirsrv/slapd-root-ds-1/errors</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Checkpoint:</strong> no errors; shows successful startup.</p>
+</div>
+</li>
+<li>
+<p>Verify the service is enabled:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">systemctl is-enabled dirsrv@root-ds-1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Checkpoint:</strong> output shows <code>enabled</code>.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_verification_checkpoints_summary"><a class="anchor" href="#_verification_checkpoints_summary"></a>Verification Checkpoints Summary</h2>
+<div class="sectionbody">
+<div class="ulist checklist">
+<ul class="checklist">
+<li>
+<p><i class="fa fa-square-o"></i> Environment variables configured</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Packages installed</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Configuration file customized</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> DS instance deployed successfully</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Service running and enabled</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Ports 389 and 636 listening</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> SSL certificate trusted</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> LDAP and LDAPS queries successful</p>
+</li>
+<li>
+<p><i class="fa fa-square-o"></i> Configuration accessible</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_skills_practiced"><a class="anchor" href="#_skills_practiced"></a>Skills Practiced</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Environment variable management</p>
+</li>
+<li>
+<p>Directory Server package installation</p>
+</li>
+<li>
+<p>Configuration file customization</p>
+</li>
+<li>
+<p>DS instance deployment</p>
+</li>
+<li>
+<p>Firewall configuration</p>
+</li>
+<li>
+<p>SSL/TLS certificate management</p>
+</li>
+<li>
+<p>LDAP/LDAPS queries</p>
+</li>
+<li>
+<p>Service management</p>
+</li>
+<li>
+<p>Troubleshooting DS instances</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_key_takeaways"><a class="anchor" href="#_key_takeaways"></a>Key Takeaways</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Environment files feed the <code>.inf</code> <code>sed</code> customization; later commands use concrete values rather than the variables.</p>
+</li>
+<li>
+<p>DS uses instance-based deployment — multiple instances per server are fully supported and isolated.</p>
+</li>
+<li>
+<p>Bootstrap self-signed certificates should be replaced with CA-signed certificates in production.</p>
+</li>
+<li>
+<p>LDAPS requires a trusted CA certificate.</p>
+</li>
+<li>
+<p>Instance names drive service names and file paths (<code>dirsrv@&lt;instance&gt;</code>, <code>/etc/dirsrv/slapd-&lt;instance&gt;/</code>).</p>
+</li>
+<li>
+<p>Each instance is isolated: its own configuration, data, and certificates.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_next_steps"><a class="anchor" href="#_next_steps"></a>Next Steps</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This module deployed the root-tier enablement DS (<code>root-ds-1</code>). From here:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The next module installs the RHCS Root CA against this co-located DS (a one-shot installation).</p>
+</li>
+<li>
+<p>Mid-tier and Issuing DS deployments are handled later, as part of their respective CA installation modules — they are not revisited in this course.</p>
+</li>
+<li>
+<p>Bootstrap DS certificates are replaced with CA-signed certificates once a CA is available to sign them.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Before moving on, make sure <code>root-ds-1</code> passes every item in the checklist above — the next module assumes it is already running and healthy.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="exercise-4-configure-ssl-and-verify.html">Exercise 4: Configure SSL and Verify</a></span>
+  <span class="next"><a href="../challenge-deploy-a-tandem-instance/index.html">Challenge: Deploy a Tandem Instance</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+Lab Environment: Lab Roles and Responsibilities. This section explains the roles of different components in the lab environment and how they interact to provide a complete RHCS deployment scenario.

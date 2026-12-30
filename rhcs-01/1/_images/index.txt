@@ -1,0 +1,7 @@
+Welcome to the Red Hat Certificate System Directory Server Deployment Enablement Course. This is an intensive, hands-on training module designed to teach you everything you need to know about deploying and managing Red Hat Directory Server as the backend for Red Hat Certificate System.
+
+By the end of this course, you will have deployed a complete directory server infrastructure for the Root Certificate Authority, including the fundamentals of LDAP architecture, the installation and configuration walkthrough, and practical lab exercises where you do the work yourself. You will also tackle a challenge exercise to deploy a tandem instance.
+
+This course is organized into sections that build on each other. You start with the fundamentals of how directory server works, move into the installation and configuration walkthrough, then do hands-on labs, and finally tackle a deployment challenge.
+
+Let's begin your journey into Directory Server deployment.

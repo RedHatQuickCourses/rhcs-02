@@ -1,0 +1,15 @@
+Welcome to the Installation and Configuration Walkthrough. With the concepts from the fundamentals section in place, this section walks through the actual procedure for installing and configuring Red Hat Directory Server 13 as the root-tier RHCS backend instance, root-ds-1 on pki-root-1.
+
+You will follow the same sequence an administrator uses in practice.
+
+First, Environment Setup. This involves defining a reusable ds-env.sh file of shell environment variables. Instance name, FQDN, suffix, and ports. And validating the hostname, firewall, and packages before touching the instance configuration.
+
+Second, Instance Configuration. This involves generating a dscreate template called setup.inf, hashing the Directory Manager password, and customizing the general and slapd sections with sed so the file reflects your environment variables.
+
+Third, Instance Deployment. This involves running dscreate from-file to create the instance, confirming the dirsrv at root-ds-1 service is active, and enabling it to start on boot.
+
+Fourth, SSL Configuration. This involves trusting the bootstrap self-signed certificate that dscreate generates automatically, verifying LDAPS with openssl s_client, and understanding what changes once a CA-signed certificate replaces it after the Root CA is deployed.
+
+Fifth and finally, Verification. This involves confirming the instance is healthy using dsctl, testing both the LDAP port 389 and LDAPS port 636, and running basic ldapsearch queries against the root DSE, cn equals config, and the directory suffix.
+
+This walkthrough is the script the instructor demonstrates live. The Guided Lab that follows has you perform the identical steps yourself on pki-root-1.

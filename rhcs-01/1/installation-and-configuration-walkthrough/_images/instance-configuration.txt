@@ -1,0 +1,35 @@
+Let's walk through Instance Configuration. With the environment prepared and validated, the next step is to build the configuration file that dscreate will use to deploy the instance.
+
+First, we'll create the setup.inf file. Ensure you are logged into pki-root-1 and have root access. Generate a configuration template using dscreate create-template.
+
+Review the template with less. The generated template is a large file, but the majority of its content is comments explaining what each parameter does. It is documentation, not configuration you must fill in. If you strip out every line that is a comment, starting with semicolon, or blank, what is actually required reduces to a handful of settings, grouped under a general header followed by slapd. Most parameters can be left at their defaults. This walkthrough only touches the few that need to reflect your environment.
+
+Now we need to configure the general section. The general section contains instance-wide settings, most importantly the fully qualified hostname.
+
+First, generate a hashed password for Directory Manager. We provide a helper function that prompts you twice to confirm matching passwords, then hashes the result using the RHDS standard SHA-256 algorithm.
+
+Remember this password. It becomes the Directory Manager password, and it is also used as pki-ds-password in the CA configuration later in this track.
+
+The function snippet simply defines the _gen_ds_hash function and makes it available in your shell. Running _gen_ds_hash on the last line actually executes it and prompts you for the password. Using a hashed password instead of plaintext in the configuration file means anyone reading the inf file sees only the hash, not the actual password.
+
+After running the function, confirm the hash is set by echoing the ds_root_hash variable. The output should be in the form _curly-brace_SHA256_curly-brace_ followed by a base64-encoded string. Your actual output depends on the password you entered.
+
+Then clean up the function once you no longer need it by unsetting it.
+
+Now let's configure the slapd section. Customize the template with the required parameters, driven by the environment variables and the password hash from the previous steps.
+
+You use sed to make these replacements. The sed command strings replace the semicolon-prefixed placeholder lines with the actual values from your environment. The replacements customize the configuration file with instance name, root password, suffix, create suffix entry flag, self-sign cert flag, port, secure port, and full machine name.
+
+After customization, verify that the key parameters were set correctly by grepping for the parameter names. The expected output shows the values you just set.
+
+Let me explain what each parameter does. instance_name is the DS instance identifier. It drives the service name dirsrv at instance_name and configuration and data paths. root_password is the hashed password for cn equals Directory Manager. suffix is the default LDAP naming context, like dc equals redhat, dc equals example, dc equals com. create_suffix_entry is whether to automatically create the base suffix entry. port is the LDAP port, enablement standard 389. secure_port is the LDAPS port, enablement standard 636. full_machine_name is the FQDN, used in the SSL certificate's CN. self_sign_cert is whether to generate a bootstrap self-signed certificate automatically.
+
+Because the sed commands only touch the semicolon-prefixed placeholder lines for these eight settings, the rest of the template, all the commented-out defaults, is left untouched. Notice that the result is a very short, condensed set of effective configuration values once the comments are stripped away. In practice, only these eight variables need to be set for this deployment.
+
+Finally, let's understand self-signed certificate setup. Setting self_sign_cert equals True enables automatic generation of a bootstrap certificate as part of instance creation.
+
+Here's what happens. DS creates a self-signed CA certificate. DS creates a server certificate signed by that self-signed CA. Both certificates are stored in the instance's NSS database at /etc/dirsrv/slapd-instance. LDAPS is enabled automatically on the secure port.
+
+The CA certificate is nicknamed Self-Signed-CA. The server certificate is nicknamed Server-Cert. The default validity period is 24 months, and it's configurable via the self_sign_cert_valid_months parameter.
+
+Remember, bootstrap self-signed certificates should be replaced with CA-signed certificates once the RHCS Root CA has been deployed. Certificate replacement steps appear later in the SSL Configuration page of this Walkthrough, and in the Lab.
