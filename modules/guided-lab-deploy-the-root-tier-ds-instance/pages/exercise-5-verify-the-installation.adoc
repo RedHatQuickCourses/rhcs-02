@@ -1,4 +1,5 @@
 = Exercise 5: Verify the Installation
+:page-audio-src: exercise-5-verify-the-installation.wav
 :page-transcript-src: exercise-5-verify-the-installation.txt
 
 The final exercise walks through the complete verification checklist for the instance, tying the installation back to the configuration concepts covered earlier in the module.

@@ -1,4 +1,5 @@
 = Challenge: Deploy a Tandem Instance
+:page-audio-src: index.wav
 :page-transcript-src: index.txt
 
 The Guided Lab deployed one Directory Server instance. This challenge checks whether you understood the instance-based deployment model well enough to repeat it independently, on different ports, without a scripted walkthrough.

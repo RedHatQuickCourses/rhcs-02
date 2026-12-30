@@ -1,4 +1,5 @@
 = Solution and Success Criteria
+:page-audio-src: solution-and-success-criteria.wav
 :page-transcript-src: solution-and-success-criteria.txt
 
 WARNING: Spoiler alert — solution below. Attempt the Challenge Tasks yourself first.

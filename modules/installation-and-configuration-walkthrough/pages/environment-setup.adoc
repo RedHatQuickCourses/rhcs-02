@@ -1,4 +1,5 @@
 = Environment Setup
+:page-audio-src: environment-setup.wav
 :page-transcript-src: environment-setup.txt
 
 This section demonstrates the first step of deploying Red Hat Directory Server 13 as the root-tier RHCS backend: preparing a consistent, reusable environment on `pki-root-1` before touching any instance configuration.

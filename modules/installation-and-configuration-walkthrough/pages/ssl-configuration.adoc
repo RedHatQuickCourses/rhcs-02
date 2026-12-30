@@ -1,4 +1,5 @@
 = SSL Configuration
+:page-audio-src: ssl-configuration.wav
 :page-transcript-src: ssl-configuration.txt
 
 Directory Server came up with a bootstrap self-signed certificate because `self_sign_cert = True` was set during instance creation. This page covers trusting that certificate for verification purposes now, and what changes later once a CA-signed certificate becomes available.

@@ -1,4 +1,5 @@
 = LDIF Format and Operations
+:page-audio-src: ldif-format-and-operations.wav
 :page-transcript-src: ldif-format-and-operations.txt
 
 LDAP Data Interchange Format (LDIF) is the standard text format for reading from, and writing changes to, Directory Server. Whether you are adding a certificate-related configuration object, changing a setting in `cn=config`, or removing an obsolete plugin entry, you express the change as an LDIF stanza.

@@ -1,4 +1,5 @@
 = Exercise 1: Environment Preparation
+:page-audio-src: exercise-1-environment-preparation.wav
 :page-transcript-src: exercise-1-environment-preparation.txt
 
 Follow these steps to deploy the root-tier enablement Directory Server instance (`root-ds-1`) on `pki-root-1`.

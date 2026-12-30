@@ -1,4 +1,5 @@
 = Exercise 2: Create and Customize the Configuration File
+:page-audio-src: exercise-2-create-and-customize-the-configuration-file.wav
 :page-transcript-src: exercise-2-create-and-customize-the-configuration-file.txt
 
 With the environment validated in Exercise 1, generate the `dscreate` configuration template and customize it for `root-ds-1`.

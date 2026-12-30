@@ -1,4 +1,5 @@
 = Instance Configuration
+:page-audio-src: instance-configuration.wav
 :page-transcript-src: instance-configuration.txt
 
 With the environment prepared and validated, the next step is to build the configuration file that `dscreate` will use to deploy the instance.

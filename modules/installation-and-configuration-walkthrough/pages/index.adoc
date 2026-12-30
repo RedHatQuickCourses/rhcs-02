@@ -1,4 +1,5 @@
 = Installation and Configuration Walkthrough
+:page-audio-src: index.wav
 :page-transcript-src: index.txt
 
 With the concepts in place, this section walks through the actual procedure for installing and configuring Red Hat Directory Server 13 as the root-tier RHCS backend instance, `root-ds-1` on `pki-root-1`.

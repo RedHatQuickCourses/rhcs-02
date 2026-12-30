@@ -1,4 +1,5 @@
 = Directory Server Architecture
+:page-audio-src: directory-server-architecture.wav
 :page-transcript-src: directory-server-architecture.txt
 
 Red Hat Directory Server (RHDS) is the LDAP backend that Red Hat Certificate System (RHCS) uses to store everything a Certificate Authority needs except the application logic itself. Before deploying an instance, you need to understand the data model it uses and how RHCS relies on it.

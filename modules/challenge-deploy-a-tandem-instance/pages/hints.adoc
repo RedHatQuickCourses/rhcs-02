@@ -1,4 +1,5 @@
 = Hints
+:page-audio-src: hints.wav
 :page-transcript-src: hints.txt
 
 If you are stuck on the Challenge Tasks, work through these hints before looking at the full solution.

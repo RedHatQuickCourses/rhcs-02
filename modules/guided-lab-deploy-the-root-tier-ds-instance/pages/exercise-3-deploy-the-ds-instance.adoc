@@ -1,4 +1,5 @@
 = Exercise 3: Deploy the DS Instance
+:page-audio-src: exercise-3-deploy-the-ds-instance.wav
 :page-transcript-src: exercise-3-deploy-the-ds-instance.txt
 
 The configuration file is ready. Deploy the instance and confirm it starts correctly.

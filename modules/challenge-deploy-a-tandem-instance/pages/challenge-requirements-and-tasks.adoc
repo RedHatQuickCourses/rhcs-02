@@ -1,4 +1,5 @@
 = Challenge Requirements and Tasks
+:page-audio-src: challenge-requirements-and-tasks.wav
 :page-transcript-src: challenge-requirements-and-tasks.txt
 
 Deploy a challenge-stack Directory Server instance on the same root-tier host, in tandem with the enablement instance (`root-ds-1`). This section gives you only the critical facts — you adapt the Lab process yourself.

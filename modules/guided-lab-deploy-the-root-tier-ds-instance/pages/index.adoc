@@ -1,4 +1,5 @@
 = Guided Lab: Deploy the Root-Tier DS Instance
+:page-audio-src: index.wav
 :page-transcript-src: index.txt
 
 This guided lab turns the Walkthrough into hands-on practice. Working on `pki-root-1`, you will deploy the actual root-tier enablement Directory Server instance, `root-ds-1`, that the Root CA will use as its backend in the next module.

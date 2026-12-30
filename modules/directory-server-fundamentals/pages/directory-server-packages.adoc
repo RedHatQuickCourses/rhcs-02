@@ -1,4 +1,5 @@
 = Directory Server Packages
+:page-audio-src: directory-server-packages.wav
 :page-transcript-src: directory-server-packages.txt
 
 This module targets Red Hat Directory Server (RHDS) 13 running on RHEL 10.2. Before you can deploy an instance, the right subscription repositories and packages need to be in place.

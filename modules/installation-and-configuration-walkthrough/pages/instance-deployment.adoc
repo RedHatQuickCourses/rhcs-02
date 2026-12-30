@@ -1,4 +1,5 @@
 = Instance Deployment
+:page-audio-src: instance-deployment.wav
 :page-transcript-src: instance-deployment.txt
 
 With a validated `.inf` configuration file in hand, deploying the instance itself is the easy part.

@@ -1,4 +1,5 @@
 = Verification
+:page-audio-src: verification.wav
 :page-transcript-src: verification.txt
 
 The final step of the walkthrough is confirming that the instance is genuinely healthy: the service is running, both ports are listening, the configuration is queryable, and basic LDAP searches succeed.

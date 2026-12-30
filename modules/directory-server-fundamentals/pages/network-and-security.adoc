@@ -1,4 +1,5 @@
 = Network and Security
+:page-audio-src: network-and-security.wav
 :page-transcript-src: network-and-security.txt
 
 Before deploying a Directory Server instance, you need to plan its network footprint: which ports it will listen on, whether the firewall needs updating, how it will present an SSL/TLS certificate, and which hostname it will bind to. Getting these right the first time avoids most of the connection failures you would otherwise hit during verification.

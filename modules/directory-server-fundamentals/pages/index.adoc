@@ -1,4 +1,5 @@
 = Directory Server Fundamentals
+:page-audio-src: index.wav
 :page-transcript-src: index.txt
 
 Red Hat Certificate System (RHCS) does not invent its own data store — it relies on Red Hat Directory Server (RHDS) as the backend that holds every certificate record, certificate request, CRL, user/group entry, CA configuration object, and replication agreement a CA needs. Before you can install or operate a CA, you need a working mental model of how that backend is structured and secured.
