@@ -1,12 +1,13 @@
-= An Example Quick Course
+= Directory Server Installation and Management
+:page-transcript-src: index.txt
 :navtitle: Home
 
 == Introduction
 
-Course Title: Course title FIXME
+Course Title: Directory Server Installation and Management
 
 Description:
-Course description FIXME
+This course covers the installation, configuration, and management of Red Hat Directory Server (DS). You will learn the core architecture and concepts behind an LDAP directory service, how the DS packages fit together, and how LDIF-based operations and network security underpin a deployment. You then work through a complete installation and configuration walkthrough, apply it in a guided hands-on lab to deploy a root-tier instance, and finish with a challenge to deploy a tandem instance on your own.
 
 Duration: pass:[<span class="course-total-duration" aria-live="polite">…</span>]
 
@@ -14,17 +15,19 @@ Duration: pass:[<span class="course-total-duration" aria-live="polite">…</span
 
 On completing this course, you should be able to:
 
-* Observable, measurable objective...
-* Observable, measurable objective...
-* Observable, measurable objective...
+* Describe the Directory Server architecture and the role of LDIF in directory operations.
+* Identify the Directory Server packages and the network and security considerations for a deployment.
+* Prepare an environment and author a Directory Server instance configuration file.
+* Deploy a Directory Server instance and enable SSL/TLS.
+* Verify a Directory Server installation and deploy an additional (tandem) instance independently.
 
 == Prerequisites
 
 This course assumes that you have the following prior experience:
 
-* Course or experience...
-* Course or experience...
-* Course or experience...
+* Working knowledge of Red Hat Enterprise Linux and the command line.
+* Familiarity with core networking concepts (DNS, TCP/IP ports, firewalls).
+* Basic understanding of TLS/SSL and certificates.
 
 NOTE: **Use of Artificial Intelligence:**
 This publication contains content or media that is generated or assisted by AI tools. All the Training deliverables have primarily human authorship, and all content was reviewed by a human domain expert.

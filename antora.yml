@@ -1,10 +1,11 @@
-name: REPLACEREPONAME
-title: FIXME Course Title
+name: rhcs-01
+title: Directory Server Installation and Management
 version: 1
 nav:
 - modules/ROOT/nav.adoc
 - modules/LABENV/nav.adoc
-- modules/chapter1/nav.adoc
-- modules/chapter2/nav.adoc
-- modules/chapter3/nav.adoc
+- modules/directory-server-fundamentals/nav.adoc
+- modules/installation-and-configuration-walkthrough/nav.adoc
+- modules/guided-lab-deploy-the-root-tier-ds-instance/nav.adoc
+- modules/challenge-deploy-a-tandem-instance/nav.adoc
 - modules/appendix/nav.adoc

@@ -1,0 +1,21 @@
+Let's walk through Instance Deployment. With a validated inf configuration file in hand, deploying the instance itself is the easy part.
+
+First, we run the dscreate command. Ensure you are logged into pki-root-1 and have root access. Deploy the Directory Server instance using dscreate from-file with the minus v flag for verbose output.
+
+The minus v flag enables verbose output. It is useful the first few times you deploy an instance so you can watch each step happen. Once you are comfortable with the process, you can drop it and review the logs afterward instead.
+
+The expected output shows the installation process. Starting installation. Validating installation settings. Creating NSS database. Creating certificate database. Starting instance. Instance created successfully. And finishing with the completion message. Deployment typically takes 30 to 60 seconds.
+
+Here's a tip. While dscreate minus v is running, you do not need a parallel tail minus f of the errors log. The verbose output already shows deployment progress on the console. Save that log for troubleshooting after deployment if something looks wrong.
+
+Notice the final line references slapd-root-ds-1, not just root-ds-1. Directory Server internally prepends slapd- to your instance name for the systemd unit and the configuration and data directory names. dsctl and dsconf generally accept either the bare instance name or the slapd- prefixed form, depending on the specific command. You will see both forms used in this module.
+
+Now let's verify instance startup. Check the service status using systemctl. The expected result is active running.
+
+Verify the ports are listening using ss. The expected output shows both port 389 and port 636 listening, and the ns-slapd process bound to them.
+
+The ss minus tlnp command is the modern equivalent of netstat, and it is the quickest way to confirm the ns-slapd process is actually bound to both the LDAP and LDAPS ports.
+
+Finally, enable automatic startup. Use systemctl enable to enable the service for automatic startup on boot. Verify it is enabled by running systemctl is-enabled. The expected result is enabled.
+
+Enabling the service tells systemd to use the instance's stored configuration to start it automatically whenever the host reboots, without any further manual steps.

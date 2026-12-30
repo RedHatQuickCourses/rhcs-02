@@ -1,0 +1,4 @@
+* xref:index.adoc[]
+** xref:challenge-requirements-and-tasks.adoc[]
+** xref:hints.adoc[]
+** xref:solution-and-success-criteria.adoc[]

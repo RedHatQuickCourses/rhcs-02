@@ -1,0 +1,71 @@
+= SSL Configuration
+:page-transcript-src: ssl-configuration.txt
+
+Directory Server came up with a bootstrap self-signed certificate because `self_sign_cert = True` was set during instance creation. This page covers trusting that certificate for verification purposes now, and what changes later once a CA-signed certificate becomes available.
+
+== Export and Trust the Temporary DS CA Certificate
+
+The bootstrap self-signed CA must be trusted by the local OS trust store before LDAPS verification will succeed with tools like `openssl s_client`.
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Copy the temporary DS CA certificate out of the instance's NSS database:
++
+[source,bash]
+----
+cp /etc/dirsrv/slapd-root-ds-1/ca.crt ~/pki_ds_root/temp-ds-ca.pem
+----
+. Add it to the OS trust store:
++
+[source,bash]
+----
+cp ~/pki_ds_root/temp-ds-ca.pem /etc/pki/ca-trust/source/anchors/
+update-ca-trust
+----
+. Verify LDAPS with the bootstrap certificate:
++
+[source,bash]
+----
+openssl s_client -connect pki-root-1.redhat.example.com:636 -showcerts
+----
++
+Press kbd:[Q] then kbd:[Enter] to exit.
++
+*Expected:* `Verify return code: 0 (ok)`
+
+A `Verify return code: 0 (ok)` confirms that the SSL connection is trusted end-to-end with the certificate served by Directory Server — this is the same check the CA server performs when it connects to the DS backend over LDAPS.
+
+WARNING: On RHDP and some other cloud or isolated lab layouts, connecting to the FQDN from the DS host itself can fail even when LDAPS is otherwise healthy, because of how internal vs. external IP addresses are set up. If the FQDN test fails on the DS host, first confirm locally with `127.0.0.1`, then retry the FQDN test from the bastion:
++
+[source,bash]
+----
+# On the DS host, confirm locally first:
+openssl s_client -connect 127.0.0.1:636 -showcerts
+
+# On the bastion:
+openssl s_client -connect pki-root-1.redhat.example.com:636 -showcerts
+----
++
+If the `127.0.0.1` test succeeds but the FQDN test fails only from the DS host itself, the issue is almost always IP/hostname resolution for that specific host (you may need to adjust `/etc/hosts` to point the FQDN at `10.0.2.2` or similar on RHDP), not a problem with Directory Server itself.
+
+== Replace with CA-Signed Certificate (Post-CA Deployment)
+
+IMPORTANT: This section should be completed **after** the Root CA has been deployed (in the next module). It is included here for context, not as something to do yet.
+
+Prerequisites:
+
+* Root CA operational
+* Root CA certificate available
+
+Steps overview:
+
+. Prepare CA certificates on the DS server.
+. Generate a CSR for the DS SSL certificate.
+. Submit the CSR to the CA.
+. Install the signed certificate.
+. Update the DS configuration.
+. Restart DS.
+. Verify the new certificate.
+
+NOTE: Detailed, step-by-step instructions for certificate replacement are included in the Guided Lab section, once the supporting CA material has been covered.
+
+Once this replacement is done, the connection between the CA server and its Directory Server backend relies on a certificate that chains to the CA itself, rather than to a disposable bootstrap self-signed certificate — which is the correct end state for anything beyond initial testing.

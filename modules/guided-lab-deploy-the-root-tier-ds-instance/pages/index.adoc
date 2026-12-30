@@ -1,0 +1,14 @@
+= Guided Lab: Deploy the Root-Tier DS Instance
+:page-transcript-src: index.txt
+
+This guided lab turns the Walkthrough into hands-on practice. Working on `pki-root-1`, you will deploy the actual root-tier enablement Directory Server instance, `root-ds-1`, that the Root CA will use as its backend in the next module.
+
+The lab is broken into five exercises that mirror the walkthrough's structure:
+
+* **Exercise 1: Environment Preparation** — create the working directories, build and source `ds-env.sh`, and validate the hostname, firewall, and installed packages before proceeding.
+* **Exercise 2: Create and Customize the Configuration File** — generate the `dscreate` template, hash the Directory Manager password, and apply the `sed` customizations so the `.inf` file matches `root-ds-1`.
+* **Exercise 3: Deploy the DS Instance** — run `dscreate -v from-file`, confirm the `dirsrv@root-ds-1` service is active, verify ports 389/636 are listening, and enable the service for automatic startup.
+* **Exercise 4: Configure SSL and Verify** — trust the bootstrap self-signed CA certificate, confirm LDAPS connectivity with `openssl s_client`, and run LDAP/LDAPS queries against the new instance.
+* **Exercise 5: Verify the Installation** — inspect the instance files, the NSS certificate database, the DS configuration via `ldapsearch`, and the service logs, working through the full verification checklist.
+
+Each exercise includes checkpoints so you can confirm success before moving to the next step. Completing this lab leaves `root-ds-1` running and ready to serve as the Root CA's directory backend.

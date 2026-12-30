@@ -1,0 +1,48 @@
+= Exercise 3: Deploy the DS Instance
+:page-transcript-src: exercise-3-deploy-the-ds-instance.txt
+
+The configuration file is ready. Deploy the instance and confirm it starts correctly.
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Deploy the instance:
++
+[source,bash]
+----
+sudo dscreate -v from-file ~/pki_ds_root/root-ds-1.inf
+----
++
+NOTE: Deployment takes 30-60 seconds.
++
+*Checkpoint:* output ends with `Instance setup complete` and `Completed installation for instance: slapd-root-ds-1`.
+. Wait for completion, then check service status:
++
+[source,bash]
+----
+sudo systemctl status dirsrv@root-ds-1
+----
++
+*Checkpoint:* status shows `active (running)`.
+. Enable automatic startup:
++
+[source,bash]
+----
+sudo systemctl enable dirsrv@root-ds-1
+----
+. Verify ports are listening:
++
+[source,bash]
+----
+sudo ss -tlnp | grep -E ':389|:636'
+----
++
+*Checkpoint:* both ports 389 and 636 are listening.
+. Check instance status via `dsctl`:
++
+[source,bash]
+----
+sudo dsctl root-ds-1 status
+----
++
+*Checkpoint:* output shows `Instance "root-ds-1" is running`.
+
+If any checkpoint fails, check the instance's error log before retrying: `sudo tail -n 50 /var/log/dirsrv/slapd-root-ds-1/errors`. Common causes are a port already in use by another instance, or a typo introduced during the `.inf` customization in Exercise 2.

@@ -1,0 +1,12 @@
+= Challenge: Deploy a Tandem Instance
+:page-transcript-src: index.txt
+
+The Guided Lab deployed one Directory Server instance. This challenge checks whether you understood the instance-based deployment model well enough to repeat it independently, on different ports, without a scripted walkthrough.
+
+You will deploy a second, tandem Directory Server instance — `root-ds-2` — on the same `pki-root-1` host, alongside the existing `root-ds-1`, using challenge ports 1389/1636 instead of the standard 389/636. Doing this successfully demonstrates that you understand:
+
+* How instance isolation works (independent configuration under `/etc/dirsrv/slapd-<instance>/`, independent data under `/var/lib/dirsrv/slapd-<instance>/`, and independent systemd units).
+* How to adapt the environment-variable and `dscreate` template pattern to a new instance name and a new set of ports.
+* How to open the additional firewall ports required for a second instance without disrupting the first.
+
+This section gives you the requirements and tasks, a set of hints if you get stuck, and finally a full solution with success criteria so you can check your work. Attempt the challenge yourself before looking at the solution.

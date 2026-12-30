@@ -1,0 +1,111 @@
+= Verification
+:page-transcript-src: verification.txt
+
+The final step of the walkthrough is confirming that the instance is genuinely healthy: the service is running, both ports are listening, the configuration is queryable, and basic LDAP searches succeed.
+
+== Verify DS Service Status
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Check the service is running:
++
+[source,bash]
+----
+systemctl status dirsrv@root-ds-1
+----
+. Check the instance using `dsctl`:
++
+[source,bash]
+----
+dsctl root-ds-1 status
+----
++
+Expected output:
++
+[source,text]
+----
+Instance "root-ds-1" is running
+----
+. List all DS instances on the host:
++
+[source,bash]
+----
+dsctl --list
+----
+
+NOTE: Both `dsctl root-ds-1 status` and `dsctl slapd-root-ds-1 status` work — `dsctl` accepts the instance name with or without the `slapd-` prefix that Directory Server adds internally.
+
+== Test LDAP and LDAPS Ports
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Test LDAP (non-encrypted):
++
+[source,bash]
+----
+ldapsearch -x -H ldap://pki-root-1.redhat.example.com:389 -b "" -s base
+----
++
+*Expected:* returns root DSE information.
+. Test LDAPS (encrypted):
++
+[source,bash]
+----
+ldapsearch -x -H ldaps://pki-root-1.redhat.example.com:636 -b "" -s base
+----
++
+*Expected:* returns the root DSE over an encrypted connection.
+
+== Query DS Configuration
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Query the root DSE:
++
+[source,bash]
+----
+ldapsearch -x -H ldaps://pki-root-1.redhat.example.com:636 -b "" -s base
+----
+. Query the configuration — for example, the RSA encryption entry under `cn=config`:
++
+[source,bash]
+----
+ldapsearch -x -W -D "cn=Directory Manager" \
+    -H ldaps://pki-root-1.redhat.example.com:636 \
+    -b "cn=config" \
+    cn=RSA
+----
++
+When prompted, enter the Directory Manager password (`RedHat123!@#` in the lab environment).
+
+This is also a good moment to look at the instance's `dse.ldif` file directly (`less /etc/dirsrv/slapd-root-ds-1/dse.ldif`). It is the core configuration file for the instance, and understanding its LDIF structure — `cn=config` holding the listen host, ports, and local user settings; `cn=RSA,cn=encryption,cn=config` holding the `nsSSLPersonalitySSL` nickname — ties directly back to the LDIF concepts covered in Directory Server Fundamentals. If you ever need to change which certificate nickname DS uses for SSL, this is the entry you would update.
+
+== Basic LDAP Search Operations
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Search the suffix for every entry:
++
+[source,bash]
+----
+ldapsearch -x -W -D "cn=Directory Manager" \
+    -H ldaps://pki-root-1.redhat.example.com:636 \
+    -b "dc=redhat,dc=example,dc=com" \
+    "(objectClass=*)"
+----
+. Search for a specific entry — for example, the encryption configuration:
++
+[source,bash]
+----
+ldapsearch -x -W -D "cn=Directory Manager" \
+    -H ldaps://pki-root-1.redhat.example.com:636 \
+    -b "cn=config" \
+    "(cn=encryption)"
+----
+
+== Verification Checklist
+
+* [ ] Service running and enabled
+* [ ] Ports 389 and 636 listening
+* [ ] LDAP queries successful
+* [ ] LDAPS queries successful
+* [ ] Configuration accessible
+* [ ] Suffix created and accessible
+
+Once every item on this checklist is satisfied, `root-ds-1` is ready to serve as the Root CA's directory backend in the next module.

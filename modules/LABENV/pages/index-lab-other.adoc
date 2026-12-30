@@ -1,3 +1,4 @@
 = Lab Environment
+:page-transcript-src: index-lab-other.txt
 
 FIXME: Instructions for accessing the lab environment on any other platform, for this hands-on based training.

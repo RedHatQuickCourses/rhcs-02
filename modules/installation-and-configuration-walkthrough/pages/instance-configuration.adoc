@@ -1,0 +1,165 @@
+= Instance Configuration
+:page-transcript-src: instance-configuration.txt
+
+With the environment prepared and validated, the next step is to build the configuration file that `dscreate` will use to deploy the instance.
+
+== Create setup.inf File
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Generate a configuration template:
++
+[source,bash]
+----
+dscreate create-template ~/pki_ds_root/root-ds-1.inf
+----
+. Review the template:
++
+[source,bash]
+----
+less ~/pki_ds_root/root-ds-1.inf
+----
+
+NOTE: The generated template is a large file, but the majority of its content is *comments* explaining what each parameter does — it is documentation, not configuration you must fill in. If you strip out every line that is a comment (starting with `;`) or blank, what is actually required reduces to a handful of settings, grouped under a `[general]` header followed by `[slapd]`. Most parameters can be left at their defaults; this walkthrough only touches the few that need to reflect your environment.
+
+== Configure [general] Section
+
+The `[general]` section contains instance-wide settings, most importantly the fully qualified hostname.
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Generate a hashed password for Directory Manager:
++
+[source,bash]
+----
+_gen_ds_hash() {
+    local pw1 pw2
+    read -s -p "Enter DS Root Password: " pw1 && echo
+    read -s -p "Confirm DS Root Password: " pw2 && echo
+    if [ "${pw1}" != "${pw2}" ]; then
+        echo "ERROR: Passwords do not match."
+        return 1
+    fi
+    ds_root_hash=$(pwdhash -s sha256 "${pw1}")
+    echo "Password hashed successfully."
+}
+
+_gen_ds_hash
+----
++
+IMPORTANT: Remember this password — it becomes the Directory Manager password, and it is also used as `pki_ds_password` in the CA configuration later in this track.
++
+This snippet simply *defines* the `_gen_ds_hash` function and makes it available in your shell; running `_gen_ds_hash` on the last line actually executes it and prompts you for the password. Using a hashed password instead of plaintext in the configuration file means anyone reading the `.inf` file sees only the hash, not the actual password.
+. Confirm the hash is set:
++
+[source,bash]
+----
+echo ${ds_root_hash}
+----
++
+Example output (value depends on the password entered):
++
+[source,text]
+----
+{SHA256}php/B4QY+7XU144QUllwMqsb5iFB/qnVrp8Qvczn5+E=
+----
+. Clean up the function once you no longer need it:
++
+[source,bash]
+----
+unset -f _gen_ds_hash
+----
+
+== Configure [slapd] Section
+
+Now customize the template with the required parameters, driven by the environment variables and the password hash from the previous steps.
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Customize the configuration file:
++
+[source,bash]
+----
+sed -i \
+    -e "s/^;instance_name = .*/instance_name = ${DS_INSTANCE_NAME}/" \
+    -e "s|^;root_password = .*|root_password = ${ds_root_hash}|" \
+    -e "s/^;suffix = .*/suffix = ${DS_SUFFIX}/" \
+    -e "s/^;create_suffix_entry = .*/create_suffix_entry = True/" \
+    -e "s/^;self_sign_cert = .*/self_sign_cert = True/" \
+    -e "s/^;port = .*/port = ${DS_LDAP_PORT}/" \
+    -e "s/^;secure_port = .*/secure_port = ${DS_LDAPS_PORT}/" \
+    -e "s/^;full_machine_name = .*/full_machine_name = ${DS_FQDN}/" \
+    ~/pki_ds_root/${DS_INSTANCE_NAME}.inf
+----
+. Verify the key parameters were set:
++
+[source,bash]
+----
+grep -E '^(instance_name|suffix|port|secure_port|full_machine_name|self_sign_cert)' \
+    ~/pki_ds_root/root-ds-1.inf
+----
++
+Example output:
++
+[source,text]
+----
+full_machine_name = pki-root-1.redhat.example.com
+instance_name = root-ds-1
+port = 389
+secure_port = 636
+self_sign_cert = True
+suffix = dc=redhat,dc=example,dc=com
+----
+
+Key parameters explained:
+
+[cols="1,2"]
+|===
+|Parameter |Description
+
+|`instance_name`
+|DS instance identifier; drives the service name (`dirsrv@<instance_name>`) and configuration/data paths
+
+|`root_password`
+|The hashed password for `cn=Directory Manager`
+
+|`suffix`
+|The default LDAP naming context (for example, `dc=redhat,dc=example,dc=com`)
+
+|`create_suffix_entry`
+|Whether to automatically create the base suffix entry
+
+|`port`
+|The LDAP port (enablement standard: 389)
+
+|`secure_port`
+|The LDAPS port (enablement standard: 636)
+
+|`full_machine_name`
+|The FQDN, used in the SSL certificate's CN
+
+|`self_sign_cert`
+|Whether to generate a bootstrap self-signed certificate automatically
+|===
+
+Because the `sed` commands only touch the `;`-prefixed placeholder lines for these eight settings, the rest of the template — all the commented-out defaults — is left untouched. Notice that the result is a very short, condensed set of effective configuration values once the comments are stripped away: in practice, only these eight variables need to be set for this deployment.
+
+== Self-Signed Certificate Setup
+
+Setting `self_sign_cert = True` enables automatic generation of a bootstrap certificate as part of instance creation.
+
+What happens:
+
+. DS creates a self-signed CA certificate.
+. DS creates a server certificate signed by that self-signed CA.
+. Both certificates are stored in the instance's NSS database at `/etc/dirsrv/slapd-<instance>/`.
+. LDAPS is enabled automatically on `secure_port`.
+
+Certificate nicknames:
+
+* CA certificate: `Self-Signed-CA`
+* Server certificate: `Server-Cert`
+
+Validity period:
+
+* Default: 24 months.
+* Configurable via the `self_sign_cert_valid_months` parameter.
+
+IMPORTANT: Bootstrap self-signed certificates should be replaced with CA-signed certificates once the RHCS Root CA has been deployed. Certificate replacement steps appear later in the SSL Configuration page of this Walkthrough, and in the Lab.

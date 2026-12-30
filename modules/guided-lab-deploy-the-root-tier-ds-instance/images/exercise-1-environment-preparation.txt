@@ -1,0 +1,1 @@
+Exercise 1: Environment Preparation. This exercise mirrors the environment setup section from the walkthrough. You will create the working directories, generate the dscreate template, source the environment variables, and validate that your hostname, firewall, and packages are ready before proceeding to the actual instance deployment.

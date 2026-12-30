@@ -1,0 +1,1 @@
+Lab Environment: Other Lab Configurations. This section describes alternative lab configurations and special considerations for different deployment scenarios.

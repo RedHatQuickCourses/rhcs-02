@@ -1,0 +1,138 @@
+= Network and Security
+:page-transcript-src: network-and-security.txt
+
+Before deploying a Directory Server instance, you need to plan its network footprint: which ports it will listen on, whether the firewall needs updating, how it will present an SSL/TLS certificate, and which hostname it will bind to. Getting these right the first time avoids most of the connection failures you would otherwise hit during verification.
+
+== Port Configuration (LDAP and LDAPS)
+
+Directory Server listens on two standard ports:
+
+[cols="1,1,1,2"]
+|===
+|Port |Protocol |Encryption |Use Case
+
+|389
+|LDAP
+|None (plaintext)
+|Non-sensitive queries, localhost-only
+
+|636
+|LDAPS
+|SSL/TLS
+|Production use, remote connections
+|===
+
+Custom ports:
+
+* **Co-located / challenge instances:** when more than one DS instance shares a host, each instance needs its own port pair (for example, `1389`/`1636` for a challenge instance alongside the standard `389`/`636` enablement instance).
+* **Multiple IPs:** alternatively, you can bind the same port to different IP addresses.
+* **SELinux:** installing Directory Server automatically adds the required SELinux port context for non-standard ports when they are free. Use `semanage port -l | grep ldap` to see current port contexts, and only run `semanage port` yourself if you hit a conflict (a port that already has a different SELinux context attached to it).
+
+Bind hostname configuration: Directory Server can bind to specific hostnames or IP addresses using two parameters inside `cn=config`:
+
+* `nsslapd-listenhost` — the LDAP binding hostname.
+* `nsslapd-securelistenhost` — the LDAPS binding hostname.
+
+Setting these lets multiple instances share the same ports on one server, as long as each is bound to a different IP address.
+
+== Firewall Requirements
+
+Manual lab environments that use `firewalld` must allow LDAP/LDAPS traffic. The lab environment guide enables and opens the required ports automatically when `firewalld` is present.
+
+NOTE: On RHDP (Red Hat Demo Platform) labs, `firewalld` is not installed at all (`Unit firewalld.service does not exist`). Firewall configuration simply does not apply there — you can skip it and continue.
+
+Enable firewalld (manual labs only):
+
+[source,bash]
+----
+systemctl enable --now firewalld
+----
+
+Open the enablement ports:
+
+[source,bash]
+----
+firewall-cmd --permanent --add-port=389/tcp
+firewall-cmd --permanent --add-port=636/tcp
+firewall-cmd --reload
+----
+
+Alternative, using the predefined service names:
+
+[source,bash]
+----
+firewall-cmd --add-service=ldap --add-service=ldaps --permanent
+firewall-cmd --reload
+----
+
+For multiple instances on the same host (for example, the enablement root DS plus a challenge instance):
+
+[source,bash]
+----
+# Enablement root DS: 389/636
+# Challenge root DS: 1389/1636
+firewall-cmd --permanent --add-port=389/tcp
+firewall-cmd --permanent --add-port=636/tcp
+firewall-cmd --permanent --add-port=1389/tcp
+firewall-cmd --permanent --add-port=1636/tcp
+firewall-cmd --reload
+----
+
+== SSL/TLS Certificate Requirements
+
+Secure LDAP (LDAPS) requires an SSL/TLS certificate.
+
+Bootstrap self-signed certificate:
+
+* Generated automatically during instance creation (when `self_sign_cert = True` in the `.inf` configuration).
+* Valid for initial deployment and testing.
+* Should be replaced with a CA-signed certificate before production use.
+
+Production CA-signed certificate:
+
+* The certificate's Subject CN must match the Directory Server hostname.
+* The Subject Alternative Name (SAN) should include the FQDN.
+* Should be signed by the CA that is associated with this Directory Server instance.
+
+Certificate storage:
+
+* Stored in the instance's NSS database: `/etc/dirsrv/slapd-<instance>/`.
+* The certificate nickname is configurable (for example, `Server-Cert`, or `<instance> SSL Cert`).
+* The active nickname is referenced in `dse.ldif` via the `nsSSLPersonalitySSL` attribute.
+
+NOTE: Unlike RHCS, which keeps its NSS database in a separate alias directory away from its other core configuration, Directory Server's NSS certificate database is stored directly inside the instance's own configuration folder, alongside everything else for that instance. There is a mechanism to specify a separate certificate database path, but it does not correctly set the SELinux context, so the default co-located layout is what you should expect and use.
+
+== Bind Hostname Configuration
+
+Proper hostname configuration is critical for SSL certificate validation — a mismatch between what the client expects and what the certificate presents will cause the connection to fail.
+
+System hostname:
+
+[source,bash]
+----
+hostnamectl set-hostname pki-root-1.redhat.example.com
+----
+
+DNS or `/etc/hosts`:
+
+[source,bash]
+----
+# /etc/hosts
+# Root tier: CA and DS co-located on pki-root-1
+192.168.1.10   pki-root-1.redhat.example.com  pki-root-1
+----
+
+DS configuration (`setup.inf`):
+
+[source,ini]
+----
+[general]
+full_machine_name = pki-root-1.redhat.example.com
+----
+
+Why it matters:
+
+* The SSL certificate's CN is validated during LDAPS connections.
+* The CA server connects to Directory Server over LDAPS and must be able to verify that certificate.
+* A hostname mismatch causes the connection to fail.
+* The hostname must resolve correctly from the CA server's point of view, not just from the DS server itself.

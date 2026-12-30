@@ -1,0 +1,56 @@
+= Exercise 1: Environment Preparation
+:page-transcript-src: exercise-1-environment-preparation.txt
+
+Follow these steps to deploy the root-tier enablement Directory Server instance (`root-ds-1`) on `pki-root-1`.
+
+NOTE: For this lab, work on **pki-root-1**. The challenge ports and the challenge instance (`root-ds-2`) are covered separately in the Challenge section that follows this lab.
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Create the working directory:
++
+[source,bash]
+----
+mkdir -p ~/pki_ds_root ~/pki_ds_root/certs
+----
+. Create the environment file:
++
+[source,bash]
+----
+cat > ~/pki_ds_root/ds-env.sh <<'EOF'
+# DS Environment Variables
+# DS_INSTANCE_NAME is the dirsrv@ unit / slapd-* name (not the OS hostname)
+export DS_INSTANCE_NAME="root-ds-1"
+export DS_FQDN="pki-root-1.redhat.example.com"
+export DS_CERT_SUBJECT_SUFFIX="OU=PKI,O=Example,C=US"
+export DS_SUFFIX="dc=redhat,dc=example,dc=com"
+export DS_LDAP_PORT="389"
+export DS_LDAPS_PORT="636"
+export CA_HOSTNAME="pki-root-1.redhat.example.com"
+export CA_INSTANCE_NAME="root-ca-1"
+export DS_NSS_DB="/etc/dirsrv/slapd-${DS_INSTANCE_NAME}"
+export DS_SSL_NICKNAME="${DS_INSTANCE_NAME} SSL Cert"
+export DS_CSR="${HOME}/pki_ds_root/certs/${DS_INSTANCE_NAME}.csr"
+export DS_CERT="${HOME}/pki_ds_root/certs/${DS_INSTANCE_NAME}.pem"
+EOF
+----
++
+WARNING: Before sourcing this file, open it (`less ~/pki_ds_root/ds-env.sh`) and confirm it looks right. Copy-paste from a PDF or slide can wrap a line onto two lines, or shift a comment's indentation — either of these will break the `source` step below.
+. Source the environment file:
++
+[source,bash]
+----
+source ~/pki_ds_root/ds-env.sh
+----
+. Validate hostname, firewall, and packages:
++
+[source,bash]
+----
+hostnamectl
+firewall-cmd --list-all
+rpm -qa | grep -E 'redhat-ds|pki'
+dscreate -h
+----
+
+NOTE: On RHDP labs, `firewall-cmd` fails because `firewalld` is not installed; that is expected — continue.
+
+*Checkpoint:* Hostname matches `pki-root-1.redhat.example.com` (or resolves correctly); `redhat-ds` packages are present; `dscreate -h` shows usage. Remediate from the Fundamentals section if anything is missing or incorrect before moving to the next exercise.

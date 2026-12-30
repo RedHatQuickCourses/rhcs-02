@@ -1,0 +1,65 @@
+= Directory Server Packages
+:page-transcript-src: directory-server-packages.txt
+
+This module targets Red Hat Directory Server (RHDS) 13 running on RHEL 10.2. Before you can deploy an instance, the right subscription repositories and packages need to be in place.
+
+NOTE: In the lab environment, the lab guide has already enabled the required repositories and installed the Directory Server packages for you. The commands below are provided as a reference for manual environments or for remediation if something is missing.
+
+== Release Pin and Repositories (RHEL 10 / RHDS 13)
+
+The lab environment pins the system to RHEL 10.2 specifically, since that is the version formally validated for this enablement at the time of writing (a later RHEL 10.3 point release may be available but has not yet been validated here):
+
+[source,bash]
+----
+subscription-manager release --set 10.2
+subscription-manager repos \
+    --enable=rhel-10-for-x86_64-baseos-rpms \
+    --enable=rhel-10-for-x86_64-appstream-rpms \
+    --enable=dirsrv-13-for-rhel-10-x86_64-rpms
+----
+
+== Install Packages
+
+[source,bash]
+----
+dnf install openldap-clients nss-tools
+dnf install redhat-ds
+----
+
+IMPORTANT: RHEL 10 has deprecated DNF modularity. Unlike RHDS 11 on RHEL 8 (which used a DNF module), RHDS 13 on RHEL 10 delivers the `389-ds-base` package directly from the AppStream repository as a normal package, pulled in by the `redhat-ds` meta-package.
+
+== Key Packages
+
+redhat-ds:: The meta-package for Red Hat Directory Server 13. Installing it pulls in the full set of dependencies needed to run DS.
+389-ds-base:: The core Directory Server software (the upstream project RHDS is built on). This is installed as a normal AppStream package on RHEL 10, not via a DNF module.
+nss-tools:: NSS certificate and key management utilities, including `certutil`. You will use this later to inspect and eventually replace the certificates Directory Server uses for LDAPS.
+openldap-clients:: The LDAP client tools — `ldapsearch`, `ldapadd`, `ldapmodify`, and `ldapdelete` — that you use to query and modify the directory from the command line.
+
+== Key Commands
+
+Installing these packages gives you the command-line tools used throughout the rest of this module:
+
+[cols="1,3"]
+|===
+|Command |Purpose
+
+|`dscreate`
+|Create new DS instances (from a template file or interactively)
+
+|`dsctl`
+|Control DS instances — start, stop, restart, status, list
+
+|`dsconf`
+|Configure DS instances (not used for the base deployment in this module; primarily used later for performance tuning)
+
+|`certutil`
+|Manage NSS certificates and keys (used when replacing the bootstrap certificate with a CA-signed one)
+
+|`ldapsearch`
+|Query directory entries
+
+|`ldapadd` / `ldapmodify`
+|Modify directory entries using LDIF
+|===
+
+NOTE: This module uses `dscreate` and `dsctl` to deploy and manage the instance. `dsconf` is introduced here for completeness but is not exercised in this module's lab — it becomes relevant in later, more advanced configuration and performance-tuning work.

@@ -1,0 +1,111 @@
+= Solution and Success Criteria
+:page-transcript-src: solution-and-success-criteria.txt
+
+WARNING: Spoiler alert — solution below. Attempt the Challenge Tasks yourself first.
+
+== Solution
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Create the environment file:
++
+[source,bash]
+----
+mkdir -p ~/pki_ds_challenge
+cat > ~/pki_ds_challenge/ds-env.sh <<'EOF'
+export DS_INSTANCE_NAME="root-ds-2"
+export DS_FQDN="pki-root-1.redhat.example.com"
+export DS_SUFFIX="dc=redhat,dc=example,dc=com"
+export DS_LDAP_PORT="1389"
+export DS_LDAPS_PORT="1636"
+export DS_NSS_DB="/etc/dirsrv/slapd-${DS_INSTANCE_NAME}"
+EOF
+
+source ~/pki_ds_challenge/ds-env.sh
+----
+. Open the challenge firewall ports:
++
+[source,bash]
+----
+sudo firewall-cmd --permanent --add-port=1389/tcp
+sudo firewall-cmd --permanent --add-port=1636/tcp
+sudo firewall-cmd --reload
+----
+. Generate the password hash:
++
+[source,bash]
+----
+_gen_ds_hash() {
+    local pw1 pw2
+    read -s -p "Enter DS Root Password: " pw1 && echo
+    read -s -p "Confirm DS Root Password: " pw2 && echo
+    if [ "${pw1}" != "${pw2}" ]; then
+        echo "ERROR: Passwords do not match."
+        return 1
+    fi
+    ds_root_hash=$(pwdhash -s sha256 "${pw1}")
+    echo "Password hashed successfully."
+}
+_gen_ds_hash
+echo ${ds_root_hash}
+unset -f _gen_ds_hash
+----
+. Create and customize the configuration:
++
+[source,bash]
+----
+dscreate create-template ~/pki_ds_challenge/root-ds-2.inf
+
+sudo sed -i \
+    -e "s/^;instance_name = .*/instance_name = ${DS_INSTANCE_NAME}/" \
+    -e "s|^;root_password = .*|root_password = ${ds_root_hash}|" \
+    -e "s/^;suffix = .*/suffix = ${DS_SUFFIX}/" \
+    -e "s/^;create_suffix_entry = .*/create_suffix_entry = True/" \
+    -e "s/^;self_sign_cert = .*/self_sign_cert = True/" \
+    -e "s/^;port = .*/port = ${DS_LDAP_PORT}/" \
+    -e "s/^;secure_port = .*/secure_port = ${DS_LDAPS_PORT}/" \
+    -e "s/^;full_machine_name = .*/full_machine_name = ${DS_FQDN}/" \
+    ~/pki_ds_challenge/${DS_INSTANCE_NAME}.inf
+----
+. Deploy the instance:
++
+[source,bash]
+----
+sudo dscreate -v from-file ~/pki_ds_challenge/root-ds-2.inf
+sudo systemctl enable dirsrv@root-ds-2
+----
+. Verify both instances are running:
++
+[source,bash]
+----
+sudo dsctl --list
+sudo ss -tlnp | grep -E ':389|:636|:1389|:1636'
+----
+. Test the challenge instance:
++
+[source,bash]
+----
+ldapsearch -x -H ldap://pki-root-1.redhat.example.com:1389 -b "" -s base
+----
+
+Verification:
+
+[source,bash]
+----
+# Should show both the enablement and challenge instances
+sudo dsctl --list
+
+# Should show all 4 ports listening (enablement + challenge)
+sudo ss -tlnp | grep -E ':636|:389|:1636|:1389'
+----
+
+== Challenge Success Criteria
+
+* [ ] `root-ds-2` created successfully
+* [ ] Runs on ports 1389/1636
+* [ ] `root-ds-2` is running
+* [ ] `root-ds-1` still running
+* [ ] Both instances accessible via `ldapsearch`
+* [ ] Firewall allows both the enablement and challenge ports
+* [ ] You can explain instance isolation — why `root-ds-1` and `root-ds-2` do not interfere with each other even though they share a host, packages, and RHDS version
+
+Completing this challenge confirms you can repeat the instance-based deployment model independently — the same skill you will apply again whenever a later module asks you to stand up an additional Directory Server instance for a different CA tier.

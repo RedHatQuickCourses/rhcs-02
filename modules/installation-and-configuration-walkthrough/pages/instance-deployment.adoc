@@ -1,0 +1,84 @@
+= Instance Deployment
+:page-transcript-src: instance-deployment.txt
+
+With a validated `.inf` configuration file in hand, deploying the instance itself is the easy part.
+
+== Run dscreate Command
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Deploy the Directory Server instance:
++
+[source,bash]
+----
+dscreate -v from-file ~/pki_ds_root/root-ds-1.inf
+----
++
+The `-v` flag enables verbose output. It is useful the first few times you deploy an instance so you can watch each step happen; once you are comfortable with the process, you can drop it and review the logs afterward instead.
++
+Expected output (abbreviated; verbose `-v` output is longer):
++
+[source,text]
+----
+Starting installation...
+Validating installation settings...
+Creating NSS database...
+Creating certificate database...
+Starting instance...
+Instance created successfully.
+DEBUG: ✔ Instance setup complete
+DEBUG: FINISH: Completed installation for instance: slapd-root-ds-1
+----
++
+Deployment typically takes 30-60 seconds.
+
+TIP: While `dscreate -v` is running, you do not need a parallel `tail -f` of the errors log — the verbose output already shows deployment progress on the console. Save that log for troubleshooting *after* deployment if something looks wrong.
+
+Notice the final line references `slapd-root-ds-1`, not just `root-ds-1`. Directory Server internally prepends `slapd-` to your instance name for the systemd unit and the configuration/data directory names. `dsctl` and `dsconf` generally accept either the bare instance name or the `slapd-`-prefixed form, depending on the specific command — you will see both forms used in this module.
+
+== Verify Instance Startup
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Check the service status:
++
+[source,bash]
+----
+systemctl status dirsrv@root-ds-1
+----
++
+*Expected:* `active (running)`
+. Verify the ports are listening:
++
+[source,bash]
+----
+ss -tlnp | grep -E ':389|:636'
+----
++
+Expected output:
++
+[source,text]
+----
+LISTEN  0   128   *:389   *:*   users:(("ns-slapd",pid=1234,...))
+LISTEN  0   128   *:636   *:*   users:(("ns-slapd",pid=1234,...))
+----
+
+`ss -tlnp` is the modern equivalent of `netstat`, and it is the quickest way to confirm the `ns-slapd` process is actually bound to both the LDAP and LDAPS ports.
+
+== Enable Automatic Startup
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Enable automatic startup on boot:
++
+[source,bash]
+----
+systemctl enable dirsrv@root-ds-1
+----
+. Verify it is enabled:
++
+[source,bash]
+----
+systemctl is-enabled dirsrv@root-ds-1
+----
++
+*Expected:* `enabled`
+
+Enabling the service tells systemd to use the instance's stored configuration to start it automatically whenever the host reboots, without any further manual steps.

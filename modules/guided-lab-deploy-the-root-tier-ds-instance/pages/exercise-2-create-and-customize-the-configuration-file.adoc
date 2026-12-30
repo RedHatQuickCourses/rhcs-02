@@ -1,0 +1,89 @@
+= Exercise 2: Create and Customize the Configuration File
+:page-transcript-src: exercise-2-create-and-customize-the-configuration-file.txt
+
+With the environment validated in Exercise 1, generate the `dscreate` configuration template and customize it for `root-ds-1`.
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Generate the configuration template:
++
+[source,bash]
+----
+dscreate create-template ~/pki_ds_root/root-ds-1.inf
+----
+. Generate a hashed password for Directory Manager:
++
+[source,bash]
+----
+_gen_ds_hash() {
+    local pw1 pw2
+    read -s -p "Enter DS Root Password: " pw1 && echo
+    read -s -p "Confirm DS Root Password: " pw2 && echo
+    if [ "${pw1}" != "${pw2}" ]; then
+        echo "ERROR: Passwords do not match."
+        return 1
+    fi
+    ds_root_hash=$(pwdhash -s sha256 "${pw1}")
+    echo "Password hashed successfully."
+}
+
+_gen_ds_hash
+----
++
+When prompted, use password: `RedHat123!@#`
++
+*Checkpoint:* message shows `Password hashed successfully.`
+. Confirm the hash is set:
++
+[source,bash]
+----
+echo ${ds_root_hash}
+----
++
+Example output (value depends on the password entered):
++
+[source,text]
+----
+{SHA256}php/B4QY+7XU144QUllwMqsb5iFB/qnVrp8Qvczn5+E=
+----
+. Clean up the function:
++
+[source,bash]
+----
+unset -f _gen_ds_hash
+----
+. Customize the configuration file (requires `ds-env.sh` sourced in this shell):
++
+[source,bash]
+----
+sudo sed -i \
+    -e "s/^;instance_name = .*/instance_name = ${DS_INSTANCE_NAME}/" \
+    -e "s|^;root_password = .*|root_password = ${ds_root_hash}|" \
+    -e "s/^;suffix = .*/suffix = ${DS_SUFFIX}/" \
+    -e "s/^;create_suffix_entry = .*/create_suffix_entry = True/" \
+    -e "s/^;self_sign_cert = .*/self_sign_cert = True/" \
+    -e "s/^;port = .*/port = ${DS_LDAP_PORT}/" \
+    -e "s/^;secure_port = .*/secure_port = ${DS_LDAPS_PORT}/" \
+    -e "s/^;full_machine_name = .*/full_machine_name = ${DS_FQDN}/" \
+    ~/pki_ds_root/${DS_INSTANCE_NAME}.inf
+----
+. Verify the configuration:
++
+[source,bash]
+----
+grep -E '^(instance_name|suffix|port|secure_port|full_machine_name|self_sign_cert)' \
+    ~/pki_ds_root/root-ds-1.inf
+----
++
+Example output:
++
+[source,text]
+----
+full_machine_name = pki-root-1.redhat.example.com
+instance_name = root-ds-1
+port = 389
+secure_port = 636
+self_sign_cert = True
+suffix = dc=redhat,dc=example,dc=com
+----
+
+*Checkpoint:* all parameters show the expected values, with no leading `;` prefix remaining on any of them. A stray `;` means the corresponding `sed` substitution did not match — double-check that `ds-env.sh` was sourced in this same shell before you ran the `sed` command.

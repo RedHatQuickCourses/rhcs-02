@@ -1,0 +1,6 @@
+* xref:index.adoc[]
+** xref:exercise-1-environment-preparation.adoc[]
+** xref:exercise-2-create-and-customize-the-configuration-file.adoc[]
+** xref:exercise-3-deploy-the-ds-instance.adoc[]
+** xref:exercise-4-configure-ssl-and-verify.adoc[]
+** xref:exercise-5-verify-the-installation.adoc[]

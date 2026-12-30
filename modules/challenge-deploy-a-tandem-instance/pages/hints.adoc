@@ -1,0 +1,21 @@
+= Hints
+:page-transcript-src: hints.txt
+
+If you are stuck on the Challenge Tasks, work through these hints before looking at the full solution.
+
+* Copy and modify the `ds-env.sh` pattern from the Lab rather than writing a new one from scratch.
+* Set:
++
+[source,bash]
+----
+DS_INSTANCE_NAME=root-ds-2
+DS_LDAP_PORT=1389
+DS_LDAPS_PORT=1636
+DS_SUFFIX=dc=redhat,dc=example,dc=com
+----
+* The firewall needs the challenge ports **in addition to** the enablement ports already open for `root-ds-1` — do not remove or replace the existing rules.
+* Both instances share the same RHDS packages; you do not need to install anything again.
+* Each instance has independent configuration and data under `/etc/dirsrv/slapd-<instance>/` and `/var/lib/dirsrv/slapd-<instance>/` — `root-ds-2` will not collide with `root-ds-1` as long as the instance name and ports are both different.
+* When checking service status or using `dsctl`/`systemctl`, use `dirsrv@root-ds-2` (the instance name), not the OS hostname.
+
+If you have applied all of these and the new instance still will not start, check `/var/log/dirsrv/slapd-root-ds-2/errors` for the specific failure — a port conflict or a leftover `;` in the `.inf` file (meaning a `sed` substitution did not match) are the two most common causes.

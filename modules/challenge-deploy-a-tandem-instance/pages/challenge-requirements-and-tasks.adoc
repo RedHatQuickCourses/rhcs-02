@@ -1,0 +1,29 @@
+= Challenge Requirements and Tasks
+:page-transcript-src: challenge-requirements-and-tasks.txt
+
+Deploy a challenge-stack Directory Server instance on the same root-tier host, in tandem with the enablement instance (`root-ds-1`). This section gives you only the critical facts — you adapt the Lab process yourself.
+
+== Requirements
+
+* Instance name: `root-ds-2`
+* Ports: `1389` (LDAP), `1636` (LDAPS)
+* Naming context: `dc=redhat,dc=example,dc=com` (the same suffix as the enablement instance is fine — instances are isolated from each other regardless of suffix)
+* Verify that the enablement and challenge instances run simultaneously
+
+== Goals
+
+* Demonstrates understanding of instance isolation
+* Tests your ability to adapt the deployment process to a different pair of ports
+* Verifies understanding of running the enablement and challenge instances in tandem on one host
+
+== Challenge Tasks
+
+. Ensure you are logged into `pki-root-1` and have root access.
+. Create a new environment file for `root-ds-2` (challenge ports and instance name).
+. Open firewall ports 1389 and 1636.
+. Create and customize the configuration file for `root-ds-2`.
+. Deploy the instance.
+. Verify it runs alongside `root-ds-1`.
+. Test both instances with `ldapsearch`.
+
+Work through these tasks using what you learned in the Guided Lab. If you get stuck, check the Hints page before looking at the full Solution.

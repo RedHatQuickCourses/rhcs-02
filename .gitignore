@@ -110,3 +110,6 @@ dist
 # Ruby / Bundler (used by PDF generation)
 .bundle/
 Gemfile.lock
+
+# Development resources used to build the training content
+.development_resources/

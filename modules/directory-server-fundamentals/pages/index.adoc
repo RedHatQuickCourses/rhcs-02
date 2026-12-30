@@ -1,0 +1,14 @@
+= Directory Server Fundamentals
+:page-transcript-src: index.txt
+
+Red Hat Certificate System (RHCS) does not invent its own data store — it relies on Red Hat Directory Server (RHDS) as the backend that holds every certificate record, certificate request, CRL, user/group entry, CA configuration object, and replication agreement a CA needs. Before you can install or operate a CA, you need a working mental model of how that backend is structured and secured.
+
+This section builds that foundation. You will learn:
+
+* The core LDAP concepts (DIT, DN, RDN, attributes, object classes) that make Directory Server a hierarchical, standards-based database rather than a relational or object store, and why RHCS chose LDAP for this role.
+* The **instance-based deployment model** — how each Directory Server instance (for example `root-ds-1`) gets its own systemd service, its own configuration under `/etc/dirsrv/slapd-<instance>/`, and its own data under `/var/lib/dirsrv/slapd-<instance>/`, allowing multiple CA backends to coexist safely on one host.
+* **LDIF**, the text format used to add, modify, and delete directory entries, along with the `ldapadd`/`ldapmodify`/`ldapdelete` command-line tools and the best practices for applying changes safely.
+* The packages that make up a Red Hat Directory Server 13 installation on RHEL 10.2, and the key commands (`dscreate`, `dsctl`, `dsconf`, `certutil`) you will use throughout the rest of this module.
+* The network and security groundwork — standard LDAP/LDAPS ports, firewall requirements, SSL/TLS certificate expectations, and hostname configuration — that must be correct before an instance can be deployed and trusted.
+
+Everything here applies specifically to the co-located root-tier instance (`root-ds-1` on `pki-root-1`) that this module installs as the backend for the Root CA.

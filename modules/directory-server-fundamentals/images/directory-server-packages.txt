@@ -1,0 +1,27 @@
+Let's discuss Directory Server Packages. This module targets Red Hat Directory Server 13 running on RHEL 10.2. Before you can deploy an instance, the right subscription repositories and packages need to be in place.
+
+In the lab environment, the lab guide has already enabled the required repositories and installed the Directory Server packages for you. The commands we're about to show are provided as a reference for manual environments or for remediation if something is missing.
+
+Let's start with release pin and repositories. The lab environment pins the system to RHEL 10.2 specifically, since that is the version formally validated for this enablement at the time of writing. A later RHEL 10.3 point release may be available but has not yet been validated here.
+
+You enable the required repositories with subscription-manager. Then run dnf install to get the openldap-clients and nss-tools, followed by redhat-ds.
+
+A key point: RHEL 10 has deprecated DNF modularity. Unlike RHDS 11 on RHEL 8, which used a DNF module, RHDS 13 on RHEL 10 delivers the 389-ds-base package directly from the AppStream repository as a normal package, pulled in by the redhat-ds meta-package.
+
+Let's understand the key packages. The redhat-ds meta-package is for Red Hat Directory Server 13. Installing it pulls in the full set of dependencies needed to run DS. The 389-ds-base is the core Directory Server software. This is the upstream project RHDS is built on, and it's installed as a normal AppStream package on RHEL 10, not via a DNF module.
+
+nss-tools are NSS certificate and key management utilities, including certutil. You will use this later to inspect and eventually replace the certificates Directory Server uses for LDAPS.
+
+openldap-clients are the LDAP client tools: ldapsearch, ldapadd, ldapmodify, and ldapdelete. You use these to query and modify the directory from the command line.
+
+Installing these packages gives you the command line tools used throughout the rest of this module. The dscreate command creates new DS instances from a template file or interactively. The dsctl command controls DS instances, starting, stopping, restarting, and checking status.
+
+The dsconf command configures DS instances. It's not used for the base deployment in this module. It's primarily used later for performance tuning.
+
+The certutil command manages NSS certificates and keys. You use it when replacing the bootstrap certificate with a CA-signed one.
+
+The ldapsearch command queries directory entries.
+
+The ldapadd and ldapmodify commands modify directory entries using LDIF.
+
+This module uses dscreate and dsctl to deploy and manage the instance. dsconf is introduced here for completeness but is not exercised in this module's lab. It becomes relevant in later, more advanced configuration and performance-tuning work.

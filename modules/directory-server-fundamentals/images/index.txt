@@ -1,0 +1,13 @@
+Welcome to Directory Server Fundamentals. This section builds the foundation you need to understand how Red Hat Certificate System relies on Red Hat Directory Server as its data backend.
+
+Red Hat Certificate System stores everything critical to a Certificate Authority in Directory Server. This includes certificate records, certificate requests, certificate revocation lists, user and group information, CA configuration data, and replication agreements.
+
+In this section, you will learn the core LDAP concepts that make Directory Server work. You'll understand what LDAP fundamentally is, how distinguished names and relative distinguished names work, what attributes and object classes are, and why Directory Server chose a hierarchical structure rather than a relational or object-oriented database.
+
+You'll also learn about the instance-based deployment model. Each Directory Server instance can run independently on a server, with its own configuration, data directories, and systemd service. This means you can run multiple Certificate Authorities on a single host, each with its own isolated Directory Server instance.
+
+We'll cover LDIF, the text format you use to add, modify, and delete directory entries. You'll see the actual commands, ldapadd, ldapmodify, and ldapdelete, and learn the best practices for safely applying changes.
+
+You'll explore the packages that make up a Directory Server installation, the key commands you'll use throughout the module, and finally, the network and security groundwork - ports, firewalls, SSL/TLS certificates, and hostname configuration - that must be correct before you can deploy an instance.
+
+Everything here applies to the root-tier Directory Server instance that will serve the Root Certificate Authority.

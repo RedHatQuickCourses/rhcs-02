@@ -1,0 +1,164 @@
+= LDIF Format and Operations
+:page-transcript-src: ldif-format-and-operations.txt
+
+LDAP Data Interchange Format (LDIF) is the standard text format for reading from, and writing changes to, Directory Server. Whether you are adding a certificate-related configuration object, changing a setting in `cn=config`, or removing an obsolete plugin entry, you express the change as an LDIF stanza.
+
+TIP: Graphical tools such as Apache Directory Studio can display the directory tree and let you browse `cn=config` visually. They are useful while you are still learning the structure, but once you are comfortable with LDAP queries and LDIF, most administrators find the command line faster.
+
+== LDIF Stanza Structure
+
+Every LDIF operation consists of one or more **stanzas**, separated by blank lines. A blank line is the trigger that tells the LDAP command to execute the stanza that precedes it.
+
+The basic structure is:
+
+[source,ldif]
+----
+dn: <distinguished-name>
+changetype: <add|modify|delete>
+<attributes and values>
+----
+
+* `dn:` identifies the entry the operation applies to.
+* `changetype:` specifies whether this stanza adds, modifies, or deletes that entry.
+* The remaining lines supply whatever attributes and values the operation needs.
+
+== Add Operations
+
+An add stanza creates a new entry. For example, adding an RSA encryption configuration entry under `cn=config`:
+
+[source,ldif]
+----
+dn: cn=RSA,cn=encryption,cn=config
+changetype: add
+cn: RSA
+objectClass: top
+objectClass: nsEncryptionModule
+nsSSLToken: internal (software)
+nsSSLPersonalitySSL: Server-Cert
+nsSSLActivation: on
+----
+
+Structure:
+
+. `dn:` — the distinguished name where the entry will be created.
+. `changetype: add` — specifies this is an add operation.
+. `cn:` — the relative distinguished name (RDN) value for the new entry.
+. `objectClass:` — the object classes required for the entry (an entry can declare more than one).
+. Additional attributes and values as needed.
+
+== Modify Operations
+
+A modify stanza changes an attribute on an *existing* entry. For example, turning on `nsslapd-security` under `cn=config`:
+
+[source,ldif]
+----
+dn: cn=config
+changetype: modify
+replace: nsslapd-security
+nsslapd-security: on
+----
+
+Modify actions:
+
+replace:: Replace an existing attribute's value.
+add:: Add a new attribute, or an additional value to an existing attribute.
+delete:: Remove an attribute, or a specific value of an attribute.
+
+You can technically perform add, delete, and replace all through a `modify` changetype — but if you are adding a brand-new entry, prefer an actual `add` changetype rather than simulating it with `modify`.
+
+To make multiple changes to the same entry in a single stanza, separate each change with a line containing only a single dash (`-`):
+
+[source,ldif]
+----
+dn: cn=config
+changetype: modify
+replace: nsslapd-port
+nsslapd-port: 389
+-
+replace: nsslapd-secureport
+nsslapd-secureport: 636
+----
+
+NOTE: The dash tells the LDAP command "keep processing this same transaction" rather than stopping. If you used a blank line instead of a dash between the two `replace` actions, each would be treated as the end of the transaction and processed separately rather than together.
+
+== Delete Operations
+
+A delete stanza removes an entire entry and all of its attributes:
+
+[source,ldif]
+----
+dn: cn=DES,cn=Password Storage Schemes,cn=plugins,cn=config
+changetype: delete
+----
+
+Important:
+
+* Delete removes the entire entry and all its attributes — there is no selective attribute delete with `changetype: delete` (use `modify`/`delete` for that).
+* You **cannot** delete an entry that has child entries. You must delete the children first and work your way up the tree.
+* No additional attributes are needed for a delete operation beyond the `dn` and `changetype`.
+
+== ldapadd, ldapmodify Commands
+
+The LDIF stanzas above are applied to the directory using the OpenLDAP client tools.
+
+`ldapadd` adds new entries to the directory:
+
+[source,bash]
+----
+ldapadd -x -W -D "cn=Directory Manager" -H ldaps://pki-root-1.redhat.example.com:636 -f add.ldif
+----
+
+`ldapmodify` modifies existing entries (and can also process `add` and `delete` changetypes found in the file):
+
+[source,bash]
+----
+ldapmodify -x -W -D "cn=Directory Manager" -H ldaps://pki-root-1.redhat.example.com:636 -f modify.ldif
+----
+
+`ldapdelete` deletes entries directly, without needing an LDIF file with a delete stanza:
+
+[source,bash]
+----
+ldapdelete -x -W -D "cn=Directory Manager" -H ldaps://pki-root-1.redhat.example.com:636 \
+  "cn=entry,dc=redhat,dc=example,dc=com"
+----
+
+Common options:
+
+[cols="1,3"]
+|===
+|Option |Meaning
+
+|`-x`
+|Simple authentication
+
+|`-W`
+|Prompt for password
+
+|`-D`
+|Bind DN (the account you are authenticating as)
+
+|`-H`
+|LDAP URI (note the capital `-H`; a lowercase `-h` takes a hostname and port instead and is not recommended for LDAPS)
+
+|`-f`
+|LDIF file input
+|===
+
+TIP: Always use the capital `-H` URI form (`ldap://` or `ldaps://`) rather than `-h`/`-p`, especially for LDAPS connections — it is the more reliable and secure way to specify the target.
+
+Even though `ldapmodify` can process adds and deletes when they appear in a file, it is best practice to isolate each type of change: use an `ldapadd`-style LDIF with `changetype: add` when you are adding something, rather than relying on `ldapmodify` to interpret the changetype.
+
+CAUTION: Running `ldapmodify` without `-f` drops you into interactive mode, where you type the LDIF stanza manually at the terminal. This is error-prone and **not recommended** — always build the LDIF file first, then apply it with `-f`.
+
+== Best Practices for LDIF Changes
+
+. **Test in Development:** Always test LDIF changes in a non-production environment first.
+. **Backup Before Changes:** Use `db2ldif` to export the database before major modifications.
+. **Use Transactions:** Group related changes into a single LDIF file rather than applying them one at a time.
+. **Validate Syntax:** Verify the LDIF format — and that you are targeting the right part of the directory tree — before applying it.
+. **Document Changes:** Comment LDIF files with the reason for the change.
+. **Version Control:** Store LDIF files in a version control system.
+. **Use ldapmodify with a file:** Prefer `ldapmodify -f <file>` with a prepared LDIF over manual edits to Directory Server database files, and over interactive mode.
+
+NOTE: In day-to-day RHCS administration, you will rarely need to hand-craft LDIF changes against the directory — the installation and configuration tooling handles most of this for you. The operations in this section are foundational knowledge for the rarer cases (cleanup, advanced troubleshooting) where manual LDIF work is genuinely required.
