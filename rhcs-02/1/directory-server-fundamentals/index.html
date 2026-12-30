@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Directory Server Fundamentals :: Directory Server Installation and Management</title>
+    <link rel="prev" href="../LABENV/index.html">
+    <link rel="next" href="directory-server-architecture.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">Directory Server Installation and Management</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/rhcs-02/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-02" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Directory Server Installation and Management</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Directory Server Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="directory-server-architecture.html">Directory Server Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="ldif-format-and-operations.html">LDIF Format and Operations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="directory-server-packages.html">Directory Server Packages</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="network-and-security.html">Network and Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/index.html">Installation and Configuration Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/environment-setup.html">Environment Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-configuration.html">Instance Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-deployment.html">Instance Deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/ssl-configuration.html">SSL Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/verification.html">Verification</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/index.html">Guided Lab: Deploy the Root-Tier DS Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-1-environment-preparation.html">Exercise 1: Environment Preparation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-2-create-and-customize-the-configuration-file.html">Exercise 2: Create and Customize the Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-3-deploy-the-ds-instance.html">Exercise 3: Deploy the DS Instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-4-configure-ssl-and-verify.html">Exercise 4: Configure SSL and Verify</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-5-verify-the-installation.html">Exercise 5: Verify the Installation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/index.html">Challenge: Deploy a Tandem Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/challenge-requirements-and-tasks.html">Challenge Requirements and Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/hints.html">Hints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/solution-and-success-criteria.html">Solution and Success Criteria</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Directory Server Installation and Management</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Directory Server Installation and Management</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Directory Server Installation and Management</a></li>
+    <li><a href="index.html">Directory Server Fundamentals</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-audio-src="index.wav" data-transcript-src="index.txt">
+<h1 class="page">Directory Server Fundamentals</h1>
+<div class="paragraph">
+<p>Red Hat Certificate System (RHCS) does not invent its own data store — it relies on Red Hat Directory Server (RHDS) as the backend that holds every certificate record, certificate request, CRL, user/group entry, CA configuration object, and replication agreement a CA needs. Before you can install or operate a CA, you need a working mental model of how that backend is structured and secured.</p>
+</div>
+<div class="paragraph">
+<p>This section builds that foundation. You will learn:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The core LDAP concepts (DIT, DN, RDN, attributes, object classes) that make Directory Server a hierarchical, standards-based database rather than a relational or object store, and why RHCS chose LDAP for this role.</p>
+</li>
+<li>
+<p>The <strong>instance-based deployment model</strong> — how each Directory Server instance (for example <code>root-ds-1</code>) gets its own systemd service, its own configuration under <code>/etc/dirsrv/slapd-&lt;instance&gt;/</code>, and its own data under <code>/var/lib/dirsrv/slapd-&lt;instance&gt;/</code>, allowing multiple CA backends to coexist safely on one host.</p>
+</li>
+<li>
+<p><strong>LDIF</strong>, the text format used to add, modify, and delete directory entries, along with the <code>ldapadd</code>/<code>ldapmodify</code>/<code>ldapdelete</code> command-line tools and the best practices for applying changes safely.</p>
+</li>
+<li>
+<p>The packages that make up a Red Hat Directory Server 13 installation on RHEL 10.2, and the key commands (<code>dscreate</code>, <code>dsctl</code>, <code>dsconf</code>, <code>certutil</code>) you will use throughout the rest of this module.</p>
+</li>
+<li>
+<p>The network and security groundwork — standard LDAP/LDAPS ports, firewall requirements, SSL/TLS certificate expectations, and hostname configuration — that must be correct before an instance can be deployed and trusted.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Everything here applies specifically to the co-located root-tier instance (<code>root-ds-1</code> on <code>pki-root-1</code>) that this module installs as the backend for the Root CA.</p>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="../LABENV/index.html">Lab Environment</a></span>
+  <span class="next"><a href="directory-server-architecture.html">Directory Server Architecture</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script defer src="../../../_/js/vendor/audio-transcript.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

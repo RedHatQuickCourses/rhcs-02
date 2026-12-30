@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SSL Configuration :: Directory Server Installation and Management</title>
+    <link rel="prev" href="instance-deployment.html">
+    <link rel="next" href="verification.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">Directory Server Installation and Management</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/rhcs-02/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-02" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Directory Server Installation and Management</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../directory-server-fundamentals/index.html">Directory Server Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/directory-server-architecture.html">Directory Server Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/ldif-format-and-operations.html">LDIF Format and Operations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/directory-server-packages.html">Directory Server Packages</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../directory-server-fundamentals/network-and-security.html">Network and Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Installation and Configuration Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="environment-setup.html">Environment Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="instance-configuration.html">Instance Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="instance-deployment.html">Instance Deployment</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="ssl-configuration.html">SSL Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="verification.html">Verification</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/index.html">Guided Lab: Deploy the Root-Tier DS Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-1-environment-preparation.html">Exercise 1: Environment Preparation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-2-create-and-customize-the-configuration-file.html">Exercise 2: Create and Customize the Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-3-deploy-the-ds-instance.html">Exercise 3: Deploy the DS Instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-4-configure-ssl-and-verify.html">Exercise 4: Configure SSL and Verify</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-5-verify-the-installation.html">Exercise 5: Verify the Installation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/index.html">Challenge: Deploy a Tandem Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/challenge-requirements-and-tasks.html">Challenge Requirements and Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/hints.html">Hints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/solution-and-success-criteria.html">Solution and Success Criteria</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Directory Server Installation and Management</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Directory Server Installation and Management</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Directory Server Installation and Management</a></li>
+    <li><a href="index.html">Installation and Configuration Walkthrough</a></li>
+    <li><a href="ssl-configuration.html">SSL Configuration</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-audio-src="ssl-configuration.wav" data-transcript-src="ssl-configuration.txt">
+<h1 class="page">SSL Configuration</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Directory Server came up with a bootstrap self-signed certificate because <code>self_sign_cert = True</code> was set during instance creation. This page covers trusting that certificate for verification purposes now, and what changes later once a CA-signed certificate becomes available.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_export_and_trust_the_temporary_ds_ca_certificate"><a class="anchor" href="#_export_and_trust_the_temporary_ds_ca_certificate"></a>Export and Trust the Temporary DS CA Certificate</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The bootstrap self-signed CA must be trusted by the local OS trust store before LDAPS verification will succeed with tools like <code>openssl s_client</code>.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged into <code>pki-root-1</code> and have root access.</p>
+</li>
+<li>
+<p>Copy the temporary DS CA certificate out of the instance&#8217;s NSS database:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">cp /etc/dirsrv/slapd-root-ds-1/ca.crt ~/pki_ds_root/temp-ds-ca.pem</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Add it to the OS trust store:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">cp ~/pki_ds_root/temp-ds-ca.pem /etc/pki/ca-trust/source/anchors/
+update-ca-trust</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify LDAPS with the bootstrap certificate:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">openssl s_client -connect pki-root-1.redhat.example.com:636 -showcerts</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Press kbd:[Q] then kbd:[Enter] to exit.</p>
+</div>
+<div class="paragraph">
+<p><strong>Expected:</strong> <code>Verify return code: 0 (ok)</code></p>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>A <code>Verify return code: 0 (ok)</code> confirms that the SSL connection is trusted end-to-end with the certificate served by Directory Server — this is the same check the CA server performs when it connects to the DS backend over LDAPS.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+On RHDP and some other cloud or isolated lab layouts, connecting to the FQDN from the DS host itself can fail even when LDAPS is otherwise healthy, because of how internal vs. external IP addresses are set up. If the FQDN test fails on the DS host, first confirm locally with <code>127.0.0.1</code>, then retry the FQDN test from the bastion:
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>+</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># On the DS host, confirm locally first:
+openssl s_client -connect 127.0.0.1:636 -showcerts
+
+# On the bastion:
+openssl s_client -connect pki-root-1.redhat.example.com:636 -showcerts</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>+
+If the <code>127.0.0.1</code> test succeeds but the FQDN test fails only from the DS host itself, the issue is almost always IP/hostname resolution for that specific host (you may need to adjust <code>/etc/hosts</code> to point the FQDN at <code>10.0.2.2</code> or similar on RHDP), not a problem with Directory Server itself.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_replace_with_ca_signed_certificate_post_ca_deployment"><a class="anchor" href="#_replace_with_ca_signed_certificate_post_ca_deployment"></a>Replace with CA-Signed Certificate (Post-CA Deployment)</h2>
+<div class="sectionbody">
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+This section should be completed <strong>after</strong> the Root CA has been deployed (in the next module). It is included here for context, not as something to do yet.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Prerequisites:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Root CA operational</p>
+</li>
+<li>
+<p>Root CA certificate available</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Steps overview:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Prepare CA certificates on the DS server.</p>
+</li>
+<li>
+<p>Generate a CSR for the DS SSL certificate.</p>
+</li>
+<li>
+<p>Submit the CSR to the CA.</p>
+</li>
+<li>
+<p>Install the signed certificate.</p>
+</li>
+<li>
+<p>Update the DS configuration.</p>
+</li>
+<li>
+<p>Restart DS.</p>
+</li>
+<li>
+<p>Verify the new certificate.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Detailed, step-by-step instructions for certificate replacement are included in the Guided Lab section, once the supporting CA material has been covered.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Once this replacement is done, the connection between the CA server and its Directory Server backend relies on a certificate that chains to the CA itself, rather than to a disposable bootstrap self-signed certificate — which is the correct end state for anything beyond initial testing.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="instance-deployment.html">Instance Deployment</a></span>
+  <span class="next"><a href="verification.html">Verification</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script defer src="../../../_/js/vendor/audio-transcript.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

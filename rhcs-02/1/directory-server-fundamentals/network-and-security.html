@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Network and Security :: Directory Server Installation and Management</title>
+    <link rel="prev" href="directory-server-packages.html">
+    <link rel="next" href="../installation-and-configuration-walkthrough/index.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">Directory Server Installation and Management</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/rhcs-02/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-02" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Directory Server Installation and Management</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Directory Server Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="directory-server-architecture.html">Directory Server Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="ldif-format-and-operations.html">LDIF Format and Operations</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="directory-server-packages.html">Directory Server Packages</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="network-and-security.html">Network and Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/index.html">Installation and Configuration Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/environment-setup.html">Environment Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-configuration.html">Instance Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/instance-deployment.html">Instance Deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/ssl-configuration.html">SSL Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../installation-and-configuration-walkthrough/verification.html">Verification</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/index.html">Guided Lab: Deploy the Root-Tier DS Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-1-environment-preparation.html">Exercise 1: Environment Preparation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-2-create-and-customize-the-configuration-file.html">Exercise 2: Create and Customize the Configuration File</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-3-deploy-the-ds-instance.html">Exercise 3: Deploy the DS Instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-4-configure-ssl-and-verify.html">Exercise 4: Configure SSL and Verify</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guided-lab-deploy-the-root-tier-ds-instance/exercise-5-verify-the-installation.html">Exercise 5: Verify the Installation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/index.html">Challenge: Deploy a Tandem Instance</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/challenge-requirements-and-tasks.html">Challenge Requirements and Tasks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/hints.html">Hints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../challenge-deploy-a-tandem-instance/solution-and-success-criteria.html">Solution and Success Criteria</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Directory Server Installation and Management</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Directory Server Installation and Management</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Directory Server Installation and Management</a></li>
+    <li><a href="index.html">Directory Server Fundamentals</a></li>
+    <li><a href="network-and-security.html">Network and Security</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-audio-src="network-and-security.wav" data-transcript-src="network-and-security.txt">
+<h1 class="page">Network and Security</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Before deploying a Directory Server instance, you need to plan its network footprint: which ports it will listen on, whether the firewall needs updating, how it will present an SSL/TLS certificate, and which hostname it will bind to. Getting these right the first time avoids most of the connection failures you would otherwise hit during verification.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_port_configuration_ldap_and_ldaps"><a class="anchor" href="#_port_configuration_ldap_and_ldaps"></a>Port Configuration (LDAP and LDAPS)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Directory Server listens on two standard ports:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Port</th>
+<th class="tableblock halign-left valign-top">Protocol</th>
+<th class="tableblock halign-left valign-top">Encryption</th>
+<th class="tableblock halign-left valign-top">Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">389</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None (plaintext)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Non-sensitive queries, localhost-only</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">636</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LDAPS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SSL/TLS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Production use, remote connections</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Custom ports:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Co-located / challenge instances:</strong> when more than one DS instance shares a host, each instance needs its own port pair (for example, <code>1389</code>/<code>1636</code> for a challenge instance alongside the standard <code>389</code>/<code>636</code> enablement instance).</p>
+</li>
+<li>
+<p><strong>Multiple IPs:</strong> alternatively, you can bind the same port to different IP addresses.</p>
+</li>
+<li>
+<p><strong>SELinux:</strong> installing Directory Server automatically adds the required SELinux port context for non-standard ports when they are free. Use <code>semanage port -l | grep ldap</code> to see current port contexts, and only run <code>semanage port</code> yourself if you hit a conflict (a port that already has a different SELinux context attached to it).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Bind hostname configuration: Directory Server can bind to specific hostnames or IP addresses using two parameters inside <code>cn=config</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>nsslapd-listenhost</code> — the LDAP binding hostname.</p>
+</li>
+<li>
+<p><code>nsslapd-securelistenhost</code> — the LDAPS binding hostname.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Setting these lets multiple instances share the same ports on one server, as long as each is bound to a different IP address.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_firewall_requirements"><a class="anchor" href="#_firewall_requirements"></a>Firewall Requirements</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Manual lab environments that use <code>firewalld</code> must allow LDAP/LDAPS traffic. The lab environment guide enables and opens the required ports automatically when <code>firewalld</code> is present.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+On RHDP (Red Hat Demo Platform) labs, <code>firewalld</code> is not installed at all (<code>Unit firewalld.service does not exist</code>). Firewall configuration simply does not apply there — you can skip it and continue.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Enable firewalld (manual labs only):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">systemctl enable --now firewalld</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Open the enablement ports:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">firewall-cmd --permanent --add-port=389/tcp
+firewall-cmd --permanent --add-port=636/tcp
+firewall-cmd --reload</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Alternative, using the predefined service names:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">firewall-cmd --add-service=ldap --add-service=ldaps --permanent
+firewall-cmd --reload</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For multiple instances on the same host (for example, the enablement root DS plus a challenge instance):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># Enablement root DS: 389/636
+# Challenge root DS: 1389/1636
+firewall-cmd --permanent --add-port=389/tcp
+firewall-cmd --permanent --add-port=636/tcp
+firewall-cmd --permanent --add-port=1389/tcp
+firewall-cmd --permanent --add-port=1636/tcp
+firewall-cmd --reload</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_ssltls_certificate_requirements"><a class="anchor" href="#_ssltls_certificate_requirements"></a>SSL/TLS Certificate Requirements</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Secure LDAP (LDAPS) requires an SSL/TLS certificate.</p>
+</div>
+<div class="paragraph">
+<p>Bootstrap self-signed certificate:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Generated automatically during instance creation (when <code>self_sign_cert = True</code> in the <code>.inf</code> configuration).</p>
+</li>
+<li>
+<p>Valid for initial deployment and testing.</p>
+</li>
+<li>
+<p>Should be replaced with a CA-signed certificate before production use.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Production CA-signed certificate:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The certificate&#8217;s Subject CN must match the Directory Server hostname.</p>
+</li>
+<li>
+<p>The Subject Alternative Name (SAN) should include the FQDN.</p>
+</li>
+<li>
+<p>Should be signed by the CA that is associated with this Directory Server instance.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Certificate storage:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Stored in the instance&#8217;s NSS database: <code>/etc/dirsrv/slapd-&lt;instance&gt;/</code>.</p>
+</li>
+<li>
+<p>The certificate nickname is configurable (for example, <code>Server-Cert</code>, or <code>&lt;instance&gt; SSL Cert</code>).</p>
+</li>
+<li>
+<p>The active nickname is referenced in <code>dse.ldif</code> via the <code>nsSSLPersonalitySSL</code> attribute.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Unlike RHCS, which keeps its NSS database in a separate alias directory away from its other core configuration, Directory Server&#8217;s NSS certificate database is stored directly inside the instance&#8217;s own configuration folder, alongside everything else for that instance. There is a mechanism to specify a separate certificate database path, but it does not correctly set the SELinux context, so the default co-located layout is what you should expect and use.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_bind_hostname_configuration"><a class="anchor" href="#_bind_hostname_configuration"></a>Bind Hostname Configuration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Proper hostname configuration is critical for SSL certificate validation — a mismatch between what the client expects and what the certificate presents will cause the connection to fail.</p>
+</div>
+<div class="paragraph">
+<p>System hostname:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">hostnamectl set-hostname pki-root-1.redhat.example.com</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>DNS or <code>/etc/hosts</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># /etc/hosts
+# Root tier: CA and DS co-located on pki-root-1
+192.168.1.10   pki-root-1.redhat.example.com  pki-root-1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>DS configuration (<code>setup.inf</code>):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">[general]
+full_machine_name = pki-root-1.redhat.example.com</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Why it matters:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The SSL certificate&#8217;s CN is validated during LDAPS connections.</p>
+</li>
+<li>
+<p>The CA server connects to Directory Server over LDAPS and must be able to verify that certificate.</p>
+</li>
+<li>
+<p>A hostname mismatch causes the connection to fail.</p>
+</li>
+<li>
+<p>The hostname must resolve correctly from the CA server&#8217;s point of view, not just from the DS server itself.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="directory-server-packages.html">Directory Server Packages</a></span>
+  <span class="next"><a href="../installation-and-configuration-walkthrough/index.html">Installation and Configuration Walkthrough</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script defer src="../../../_/js/vendor/audio-transcript.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

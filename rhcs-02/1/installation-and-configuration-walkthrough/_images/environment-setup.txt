@@ -1,0 +1,35 @@
+Let's walk through Environment Setup. This section demonstrates the first step of deploying Red Hat Directory Server 13 as the root-tier RHCS backend: preparing a consistent, reusable environment on pki-root-1 before touching any instance configuration.
+
+The instructor demonstration in this section covers environment variable setup and validation, Directory Server instance deployment, LDAPS verification with the bootstrap certificate, basic LDAP operations, and common troubleshooting techniques.
+
+This page focuses on the first of these: environment variables.
+
+Rather than retyping the same instance name, FQDN, suffix, and ports into every command, this walkthrough builds a single reusable environment file, ds-env.sh. This is an optional convenience pattern. You could type every value manually. But it is simplified into a copy-paste friendly form that makes it easier to sort out and customize your specific configuration.
+
+Here's how to set it up. First, ensure you are logged into pki-root-1 and have root access. Create the working directory with mkdir. Create the environment file with cat. Use a here document to paste the full contents.
+
+The environment file contains several sections. The first comment explains what this file is for. Then you have a section marked Edit These To Match Your DS Configuration. This is where you customize for your environment.
+
+DS instance name is the dirsrv at unit name. It's root-ds-1. DS FQDN is the fully qualified domain name of the host. DS cert subject suffix and DS suffix are the certificate subject suffix used only when generating a CSR later, and the LDAP naming context, which is the DNS suffix expressed as dc equals components. DS LDAP port and DS LDAPS port are the standard 389 and 636 pair.
+
+CA hostname and CA instance name are the CA server values, included here because in this root-tier configuration the CA and DS are co-located on the same host.
+
+Then there's a section marked Derived. Update only if you relocated directories. This is where you calculate derived values. DS NSS DB, the NSS database path. DS SSL nickname, the certificate nickname used for LDAPS. DS CSR, the certificate signing request file path. DS cert, the signed certificate file path.
+
+After creating the file, you source it in the same shell session. This makes all those environment variables available for the sed customization of the inf file in the next page. Source this file in the same shell session before you run the sed customization of the inf file. Later commands use concrete values and do not require these variables to still be sourced.
+
+Here's an important caution. Copy-pasting multi-line heredocs can silently fail in a couple of ways. A double space in the pasted text can push a comment line onto its own new line. And if a line wraps in a PDF or slide when you copy it, you must rejoin it into a single line before pasting. Before you source the file, open it and read it. Do not assume the paste was clean.
+
+At a high level, let me explain what each variable is. DS instance name is the Directory Server instance name, root-ds-1. DS FQDN is the fully qualified domain name of the host. DS cert subject suffix and DS suffix are the certificate subject suffix used only when generating a CSR later and the LDAP naming context, which is the DNS suffix expressed as dc equals components. DS LDAP port and DS LDAPS port are the standard 389 and 636 port pair. CA hostname and CA instance name are the CA server values, included here because in this root-tier configuration the CA and DS are co-located on the same host. Not every one of these derived variables is used by every command, but all of them are useful reference values for this instance.
+
+Now let's talk about environment validation. Hostname, firewall, and package installation are assumed to already be in place from the lab environment guide. Validate them here before creating the instance. If anything is wrong, go back and remediate it using the Fundamentals section.
+
+Here's the validation checklist. First, ensure you are logged into pki-root-1 and have root access. Confirm the system hostname with hostnamectl. The expected result is that the static hostname is pki-root-1.redhat.example.com or a short name pki-root-1 that resolves to that FQDN.
+
+Check firewall status. On RHDP labs, firewalld is not installed. Expect this command to fail there, and continue. On manual labs, confirm that LDAP and LDAPS ports 389 and 636, or the ldap and ldaps services are allowed.
+
+Confirm Directory Server-related packages are installed. The expected result is that redhat-ds and related DS packages appear. If missing, install them as described in the Fundamentals section before continuing.
+
+Confirm dscreate is available. The expected result is a usage summary listing from-file, interactive, create-template, and ds-root.
+
+Verifying the hostname specifically now, rather than later, matters because the SSL certificate used for LDAPS is validated against this hostname. Ping it or check hostnamectl to confirm it is responding correctly before you move on.

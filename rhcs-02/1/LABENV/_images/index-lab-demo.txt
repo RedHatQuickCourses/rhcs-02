@@ -1,0 +1,1 @@
+Lab Environment: Demo Lab. This section describes the demo lab environment that provides a hands-on experience with Red Hat Certificate System and Directory Server deployment.

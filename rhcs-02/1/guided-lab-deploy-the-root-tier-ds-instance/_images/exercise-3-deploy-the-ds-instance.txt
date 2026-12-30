@@ -1,0 +1,1 @@
+Exercise 3: Deploy the DS Instance. This exercise mirrors the instance deployment section from the walkthrough. You will run dscreate from-file to create the instance, verify that the dirsrv service is active and listening on the correct ports, and enable the service for automatic startup on boot.

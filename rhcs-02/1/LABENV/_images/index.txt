@@ -1,0 +1,7 @@
+Welcome to the Lab Environment. This section provides reference information about the lab environment used for this course.
+
+The lab infrastructure consists of multiple hosts that are provisioned with the necessary software, networking, and configuration to support the RHCS deployment enablement exercises.
+
+Before starting any of the hands-on labs in this course, review this section to understand the lab environment topology, the available hosts, and any special considerations for working in this environment.
+
+The subsequent pages contain information about the roles of different hosts, the lab setup, and troubleshooting tips specific to this lab environment.

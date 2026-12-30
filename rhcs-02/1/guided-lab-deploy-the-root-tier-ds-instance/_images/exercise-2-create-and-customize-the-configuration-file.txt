@@ -1,0 +1,1 @@
+Exercise 2: Create and Customize the Configuration File. This exercise mirrors the instance configuration section from the walkthrough. You will generate the configuration template, hash the Directory Manager password, and use sed to customize the template with your environment variables. The result is a ready-to-deploy setup.inf file for root-ds-1.

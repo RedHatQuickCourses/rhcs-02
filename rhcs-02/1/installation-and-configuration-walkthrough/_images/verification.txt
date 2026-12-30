@@ -1,0 +1,23 @@
+Let's walk through Verification. The final step of the walkthrough is confirming that the instance is genuinely healthy. The service is running. Both ports are listening. The configuration is queryable. And basic LDAP searches succeed.
+
+First, we verify DS service status. Check the service is running using systemctl status. Check the instance using dsctl. The expected output is Instance root-ds-1 is running.
+
+List all DS instances on the host using dsctl minus minus list. Remember, both dsctl root-ds-1 status and dsctl slapd-root-ds-1 status work. dsctl accepts the instance name with or without the slapd- prefix that Directory Server adds internally.
+
+Now let's test LDAP and LDAPS ports. Ensure you are logged into pki-root-1 and have root access. Test LDAP non-encrypted using ldapsearch. The expected result is that it returns root DSE information.
+
+Test LDAPS encrypted using ldapsearch. The expected result is that it returns the root DSE over an encrypted connection.
+
+Now let's query the DS configuration. Query the root DSE using ldapsearch. Query the configuration, for example, the RSA encryption entry under cn equals config, using ldapsearch with the bind DN.
+
+When prompted, enter the Directory Manager password, which is RedHat123 exclamation mark at hash in the lab environment.
+
+This is also a good moment to look at the instance's dse.ldif file directly using less. It is the core configuration file for the instance, and understanding its LDIF structure ties directly back to the LDIF concepts covered in Directory Server Fundamentals. cn equals config holds the listen host, ports, and local user settings. cn equals RSA, cn equals encryption, cn equals config holds the nsSSLPersonalitySSL nickname.
+
+If you ever need to change which certificate nickname DS uses for SSL, this is the entry you would update.
+
+Finally, let's do basic LDAP search operations. Ensure you are logged into pki-root-1 and have root access. Search the suffix for every entry using ldapsearch. Search for a specific entry, for example, the encryption configuration, using ldapsearch with the cn equals encryption filter.
+
+Here's the verification checklist. Service running and enabled. Ports 389 and 636 listening. LDAP queries successful. LDAPS queries successful. Configuration accessible. Suffix created and accessible.
+
+Once every item on this checklist is satisfied, root-ds-1 is ready to serve as the Root CA's directory backend in the next module.
